@@ -1,5 +1,5 @@
 <p align="left">
-<a href="https://www.quelimaging.com/"><img src="./images/footer_images/QUEL_logo.png" width="28%"/></a>
+<a href="https://www.quelimaging.com/"><img src="./images/footer_images/QUEL_logo.png" width="23%"/></a>
 <img src="./images/footer_images/empty_space.png" width="40%"/>
 <a href="https://www.linkedin.com/company/quel-imaging"><img src="./images/footer_images/LI_logo.png" width="5%"/></a>
 <img src="./images/footer_images/empty_space.png" width="1%"/>
