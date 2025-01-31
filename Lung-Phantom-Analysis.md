@@ -9,7 +9,7 @@ The lung phantom is a 3D-printed lung resection, pictured below. It consists of 
 
 
 # <br/>Quick Start
-The following block of code can be used to analyze an image of the lung phantom and calculate metrics about the fluorescent inclusions. In addition to the qal library, it uses the scikit-image library (https://scikit-image.org/) to read in the image. If working in an iPython notebook, see note at the bottom of [Extracting lung phantom metrics](#brextracting-lung-phantom-metrics) before running this block of code.
+The following block of code can be used to analyze an image of the lung phantom and calculate metrics about the fluorescent inclusions. In addition to the qal library, it uses the scikit-image library (https://scikit-image.org/) to read in the image. If working in an iPython notebook, see note at the bottom of [Extracting lung phantom metrics](#extracting-lung-phantom-metrics) before running this block of code.
 ```python
 from skimage import io
 from qal import LungPhantom
