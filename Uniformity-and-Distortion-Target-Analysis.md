@@ -5,7 +5,7 @@ The RUD target consists of a grid of fluorescent wells on a square background of
    
 # <br/>Uniformity Analysis   
 ## Quick Start
-The following block of code can be used to obtain fluorescence uniformity profiles from well-taken images (see the RUD use guide) on a reasonably-uniform imaging system. The outputs will be stored a subfolder called "Surface Representation" created within the input data folder. The input folder must contain images of the same size. Continue reading this document for an understanding of the process and how to adapt it. If working in an iPython notebook, see note at the bottom of [Step 3 - Visualization](#brstep-3---visualization-) before running this block of code.
+The following block of code can be used to obtain fluorescence uniformity profiles from well-taken images (see the RUD use guide) on a reasonably-uniform imaging system. The outputs will be stored a subfolder called "Surface Representation" created within the input data folder. The input folder must contain images of the same size. Continue reading this document for an understanding of the process and how to adapt it. If working in an iPython notebook, see note at the bottom of [Step 3 - Visualization](#step-3---visualization-) before running this block of code.
 ```python
 from qal.data import rud_example_1
 from qal import RudDetector, UniformityAnalyzer, UniformityVisualizer
