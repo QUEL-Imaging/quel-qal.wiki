@@ -1,0 +1,7 @@
+{
+  "source": "pushed feature/single-well-analysis at 5db81d436d5cd4c8eb4868fbb987fd4cd4ed77a2",
+  "method": "Agg canvas captures of real selection sessions; scripted Matplotlib mouse callbacks",
+  "well_data": "generated uint16 grid; illustrative intensities, not a calibrated measurement",
+  "rrt_data": "tracked USAF1951_template/res_source.png; not a measured target",
+  "privacy": "no local data, desktop, terminal, or other application captured"
+}

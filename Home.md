@@ -52,3 +52,8 @@ Alternatively, you can install the repository from GitHub by following these ste
     ```
     pip install -e .
     ```
+
+
+## Branch preview: single-well and grid analysis
+
+[Explore the new workflows](Single-Well-and-Grid-Workflows), including interactive RCS/RDS well grids, RRT live profiles, product lookup and RET analysis. These pages document `feature/single-well-analysis` at `5db81d4`; the feature has not yet been merged into `dev`. The guides include GUI-only PNGs and scripted animated captures using synthetic data and the packaged USAF template.
