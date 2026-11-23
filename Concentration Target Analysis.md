@@ -8,36 +8,36 @@ The RCS target consists of nine wells with varying concentrations of fluorescent
 <br/>
 
 # Quick Start
-Below is a block of code that can be used to analyze an image of the RCS target. It assumes the fluorophore in the concentration target is "ICG-equivalent" and labels it as such. For a different fluorophore, change `fluorophore_label` in the last line (this only affects labeling on the plot). In addition to using the qal library, the code uses the scikit-image library (https://scikit-image.org/) to read in the image.
-```python
-from skimage import io
-from qal.data import cn_sample_1
-from qal import WellDetector, WellAnalyzer, WellPlotter
+After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the repository root.
 
-cn_im = io.imread('***replace-with-path-to-your-image***')
-# Uncomment the line below to use our example image instead
-# cn_im = cn_sample_1()
-
-detector = WellDetector()
-detector.detect_wells(cn_im)
-cn_df = detector.estimate_remaining_wells_3x3(
-    cn_im, 
-    detector.df,
-    well_ids=['1000 nM', '300 nM', '100 nM', '60 nM', '30 nM', '10 nM', '3 nM', '1 nM', 'Control']
-)
-
-analyzer = WellAnalyzer(cn_im, cn_df)
-cn_df = analyzer.get_stats()
-
-plotter = WellPlotter(cn_df)
-plotter.plot(graph_type='concentration', col_to_plot='mean intensity normalized', fluorophore_label='ICG-eq',
-             trendline_lib='statsmodels')
+```text
+python -m qal.examples.concentration_rcs.concentration_automatic_example
 ```
-This code will produce a figure like the one below. On the y-axis is the baselined normalized intensity of the wells, plotted against the fluorophore concentration on the x-axis. The plot also shows a trendline fitted for the part of the curve where contrast-to-noise ratio (CNR) is above 3 &ndash; this cutoff is based on the recommendations of the [AAPM Task Group 311](https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.16849). Continue reading for a better understanding of the code and how to use it.
-<p align="center">
-<img src="./images/RCS_example_1.png" width="400"/>
-</p>
-<br/>
+
+The script loads `cn_sample_1()`, detects the wells, completes the 3×3 grid, and shows the ROI overlay and concentration sensitivity curve. Close displayed figures when you are ready to continue. Open `qal/examples/concentration_rcs/concentration_automatic_example_results/` for `roi.png`, `concentration.png`, `stats.csv`, and `target.yaml`. With your own image path, look beside that image instead.
+
+![Automatic RCS example showing normalized intensity against concentration in nM](images/v030-rcs-automatic-curve.png)
+
+*RCS sample 1, analyzed using its ICG-equivalent preset.* The concentration trendline uses the CNR cutoff by default. Set `use_cnr=False` in `WellPlotter.plot()` to fit all non-Control wells instead.
+
+## Interactive selection and SKU-based examples
+
+Run the GUI example to place three well centers and inspect the inferred grid. Run the SKU example when you have an identifier from a target label.
+
+```text
+python -m qal.examples.concentration_rcs.concentration_gui_example
+python -m qal.examples.concentration_rcs.concentration_sku_gui_example
+```
+
+Keep the built-in sample and its matching preset the first time through. For your own acquisition, use `IMAGE_PATH` and choose the matching `TARGET_TAG` or set `TARGET_SERIAL` in the SKU example. Changing the fluorophore name in the plot only changes the legend. The preset supplies the well labels in the correct order. [Interactive well grid controls](Interactive-Well-Grids) · [Target preset lookup](Target-Preset-Lookup)
+
+![ROI overlay from the SKU-driven RCS example showing measured wells and their labels](images/v030-rcs-sku-roi.png)
+
+*The dashed circles show the selected well boundaries, and the solid circles mark the areas used for the measurements.*
+
+<!-- Figure placeholder: the finished RCS picker after selecting a background Control for a partial target. -->
+
+Start with the matching entry in [Jupyter notebooks](Jupyter-Notebook-Examples) to run the example a cell at a time. For programmatic use, load the image with `qal.util.load_grayscale_image()` and obtain the labels with `qal.data.get_concentration_target_preset()`. The method and additional examples follow.
 
 # Methodology
 Analyzing an image of the RCS target involves a three-step process of:
@@ -53,7 +53,7 @@ This step is accomplished using the `WellDetector` class. Note that by default, 
 detector = WellDetector(parallel_processing=False)
 ```
 
-Two methods are used sequentially to obtain a dataframe containing information on the nine wells, including their centroid locations and average intensities. The first is `detect_wells()`, which identifies as many fluorescent wells as it can, based on their intensity. Often this may not be sufficient to identify all nine wells, so the second method, `estimate_remaining_wells_3x3()` is needed. This uses the already identified well positions and knowledge of the physical dimensions of the RCS target to estimate the locations of any remaining wells.
+Two methods are used sequentially to obtain a dataframe containing information on the nine wells, including their centroid locations and average intensities. The first is `detect_wells()`, which identifies as many fluorescent wells as it can, based on their intensity. Often this may not be sufficient to identify all nine wells, so the second method, `estimate_remaining_wells_3x3()` is needed. This uses the already identified well positions and knowledge of the physical dimensions of the RCS target to estimate the locations of any remaining wells. `detect_wells()` accepts `min_area` in pixels of the downscaled image and `min_eccentricity`, which is the maximum allowed eccentricity despite the historical name.
 
 In its simplest form, the code for well identification for an RCS target looks like the following (where `cn_im` is an image of the RCS target):
 ```python

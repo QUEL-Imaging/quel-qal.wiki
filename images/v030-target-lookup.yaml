@@ -1,0 +1,42 @@
+query: V3-ICG-ST03-RDS000
+diagnostic: null
+matches:
+- family: depth_sensitivity
+  product_code: RDS
+  qal_workflow: WellDetector -> WellAnalyzer -> WellPlotter
+  qal_graph_type: depth
+  well_ids:
+  - 0.5 mm
+  - 1.0 mm
+  - 1.5 mm
+  - 2.0 mm
+  - 3.0 mm
+  - 4.0 mm
+  - 5.0 mm
+  - 6.0 mm
+  - Control
+  display_name: ICG-equivalent depth sensitivity target
+  old_sku: RDS-ICG-ST03-QUEL03
+  current_sku: S_RDS_STD_ICG-01_DPTH-01_rA
+  serial_template: RDS-S-IC1-D1-A-xxx
+  legacy_serial_template: V3-ICG-ST03-RDSxxx
+  legacy_serial_templates:
+  - V3-ICG-ST01-RDSxxx
+  - V3-ICG-ST02-RDSxxx
+  - V3PROTO-ICG-ST03-RDSxxx
+  fluorophore_code: ICG
+  fluorophore_label: ICG-eq
+  size: standard
+  form_code: ST03
+  superseded_skus:
+  - RDS-ICG-ST02-QUEL02
+  backwards_compatible: true
+  notes: "Current ST03 supersedes RDS-ICG-ST02-QUEL02. ST01-RDS serials are earlier\
+    \ depth iterations with the same 0.5\u20136 mm well IDs. https://shop.quelimaging.com/product/icg-equivalent-depth-sensitivity-target/\n"
+  status: current
+  channel_nm: 800
+  fluorescent_concentration_nm: 1000
+  well_diameter_mm: 10
+  source: https://shop.quelimaging.com/product/icg-equivalent-depth-sensitivity-target/
+  tag: icg
+  family_key: depth

@@ -1,0 +1,53 @@
+# Target preset lookup
+
+A preset describes a product variant. It can include the target family, well labels and units, catalog identifiers, fluorophore or wavelength, and status. Use the SKU or serial printed on your unit or paperwork before selecting wells. A serial identifies one unit. A preset supplies the shared analysis metadata for that variant. See the [product suite](Product-Suite) for the supported families.
+
+## Look up a SKU or serial in the terminal
+
+From the repository root, with the [virtual environment active](Getting-Started), try these commands.
+
+```text
+python -m qal.util RCS-ICG-ST01-QUEL03
+python -m qal.util V3-ICG-ST03-RDS000
+python -m qal.util ICG --family depth --all
+python -m qal.util RCS-ICG --all
+python -m qal.util 630-PW01-RRL001
+```
+
+The first command returns the ICG concentration preset with labels of 1000, 300, 100, 60, 30, 10, 3, and 1 nM plus Control. The second returns the ICG depth preset with 0.5–6.0 mm labels and a Control. The next two show how to narrow a query to a family or list multiple matches. The last shows a custom RET serial with a 630 nm peak and no assigned catalog SKU.
+
+Use the full label if a fragment is ambiguous. A complete identifier that looks valid but is unknown can produce a diagnostic. For older stock, check the returned `status`, notes, and well labels. Legacy OTL38 and Q800 concentration targets can have different concentration series even where their names are related.
+
+## Save the lookup result
+
+```text
+python -m qal.examples.general.target_preset_lookup_example V3-ICG-ST03-RDS000
+python -m qal.examples.general.target_preset_lookup_example RCS-ICG --all --output-dir lookup_results
+```
+
+The example writes `target_lookup.yaml` with the query, any diagnostic, and the matched presets. The default folder is `qal/examples/general/target_preset_lookup_example_results/`. [Example YAML export for the depth serial](images/v030-target-lookup.yaml) Pass `--no-save` if you only want to read the terminal output. Use `python -m qal.util` for the family filter.
+
+<!-- Figure placeholder: terminal output for an exact depth serial and an ambiguous concentration fragment. -->
+
+## Use a preset for image analysis
+
+Open the SKU-driven [concentration](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/concentration_rcs/concentration_sku_gui_example.py) or [depth](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/depth_rds/depth_sku_gui_example.py) script. Set `TARGET_SERIAL` to the SKU or serial when using your own image. Keep the built-in image and its matching identifier together for the first run. Run the matching command from the repository root.
+
+```text
+python -m qal.examples.concentration_rcs.concentration_sku_gui_example
+python -m qal.examples.depth_rds.depth_sku_gui_example
+```
+
+Check the printed preset, then follow the [well grid instructions](Interactive-Well-Grids). With saving enabled, `target.yaml` records the query and preset alongside the ROI, statistics, curve, and selection. The notebook for lookup is listed with the [Jupyter notebook examples](Jupyter-Notebook-Examples).
+
+## Use lookup in Python
+
+```python
+from qal.util import find_target_presets, lookup_target_preset, target_data_labels
+
+preset = lookup_target_preset("RCS-ICG-ST01-QUEL03")
+print(target_data_labels(preset))
+depth_matches = find_target_presets("ICG", family="depth")
+```
+
+`lookup_target_preset` expects exactly one match. `find_target_presets` returns all matches for a query. [Packaged catalog and identifier fields](https://github.com/QUEL-Imaging/quel-qal/tree/v0.3.0/qal/data/product_presets)

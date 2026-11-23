@@ -1,69 +1,37 @@
 # Interactive resolution analysis (RRT)
 
-Branch preview: `feature/single-well-analysis` at `5db81d4`.
-Return to [single-well and grid workflows](Single-Well-and-Grid-Workflows).
+The RRT picker places line profiles on a USAF 1951 chart. Use it to check where each line crosses the bars before measuring contrast. For the contrast method and saved outputs, see [Resolution target analysis](Resolution-Target-Analysis).
 
-![RRT registration and live line profiles](images/resolution_rrt.png)
+## Place registration markers
 
-![RRT scripted registration and drag demonstration](images/resolution_rrt.gif)
+1. Run `python -m qal.examples.resolution_rrt.resolution_gui_example` from the repository root with the environment active. The default `AUTO_CROP = True` straightens the chart for selection.
+2. Place the first marker at the **top-left corner of the top bar of Group 0, Element 2**. Place the second at the **bottom-right corner of the bottom bar of Group 0, Element 1**. Use the chart diagram in the window for orientation.
+3. Drag each marker until it sits on its intended corner. The three lines, the sampled intensity profiles, and the contrast estimates update together.
+4. Press **Enter** when both markers are in place. Closing a finished selection also confirms it. Closing before all points are placed discards it.
 
-These captures use the packaged USAF template, not an acquisition from an
-imaging device. The real selection session computes and updates the displayed
-profiles, peaks, troughs and contrast while a registration marker moves.
+![RRT built-in sample with registration corners, projected lines, and live profiles](images/v030-rrt-registration.png)
 
-## Registration workflow
+*The v0.3.0 picker on the cropped built-in RRT acquisition after scripted clicks. The profile plots sample the corresponding original-image pixels.*
 
-```python
-from qal import select_rrt_lines
-from qal.util import load_grayscale_image
+[See the earlier drag demonstration on the USAF template](images/resolution_rrt.gif).
 
-image = load_grayscale_image("resolution_target.tiff")
-selection = select_rrt_lines(
-    image, mode="manual_live_preview", selection_path="rrt-selection.json",
-)
-if selection is not None:
-    print(selection.group_coordinates)
-```
-
-This is a desktop example. In JupyterLab/ipympl, keep the returned session and
-read `session.result` after confirmation instead. The guide in the window
-shows the two corners: the top-left of Group 0 Element 2's top bar, then the
-bottom-right of Group 0 Element 1's bottom bar. Drag either marker to align it;
-the standard three lines and their profiles update together. Right-click
-clears a marker, Delete undoes the last selection, and Enter confirms.
+## Choose a mode
 
 | Mode | Interaction |
 | --- | --- |
-| `automatic_refinement` | Two registration clicks, refined to nearby Harris corners |
-| `manual_live_preview` | Two exact registration markers with live profiles |
-| `manual_line_profiles` | Start/end pairs for 1–6 lines; line 1 is Group 0, line 2 is Group 1, etc. |
-| `manual_coordinates` | Supply coordinates and skip the window |
+| `manual_live_preview` | Place two exact registration markers and adjust them while watching the profiles. |
+| `automatic_refinement` | Click near the two corners. The markers snap to nearby Harris corners and the three standard lines follow. |
+| `manual_line_profiles` | Click a start and end point for each line, or drag to set a pair. Choose 1–6 lines with `LINE_COUNT`. Line 1 is Group 0, line 2 is Group 1, and so on. |
+| `manual_coordinates` | Set either `REGISTRATION_POINTS` or `LINE_COORDINATES` to reuse a selection and skip the GUI. |
 
-In manual-line mode, Shift+drag keeps a line vertical. Even groups cross
-elements 2–6 and odd groups cross elements 1–6. Registration modes always
-produce three standard lines. Supplying registration points or explicit line
-coordinates bypasses the GUI in every mode.
+In manual-line mode, Shift+drag constrains the line to a horizontal or vertical direction. Drag an endpoint to adjust it. Right-click near a marker to clear it or use **Delete/Backspace** to remove the last point. Toggle off the toolbar's zoom or pan before placing points.
 
-## Fixed geometry
+![Three manually drawn profiles with endpoints and live measurements](images/v030-rrt-manual-lines.png)
 
-```python
-selection = select_rrt_lines(
-    image, mode="manual_coordinates",
-    registration_points=[(55, 77), (203, 215)],
-)
-```
+![RRT automatic refinement mode with markers on the two chart corners](images/v030-rrt-refinement.png)
 
-These example coordinates describe the template, not an arbitrary new image.
-Coordinates remain in the image frame. When using a straightened
-`ResolutionTargetCrop` to place profiles, map the selection back with
-`selection_to_source` before measuring the source image.
+<!-- Figure placeholder: close-up of before-and-after corner snapping on a rotated acquisition. -->
 
-The analyzer treats a flat-topped bar as one peak at its center and merges
-shallow oscillations using `min_swing`, defaulting to 5% of the profile range.
-This reduces extra extrema from quantized samples. It is not a guarantee that
-every bar is resolved correctly: inspect alignment and profiles, especially
-for small, saturated, distorted or low-contrast patterns.
+## Reuse coordinates and verify the frame
 
-Feature matching tries BRISK, AKAZE, ORB, SIFT and affine SIFT. The branch uses
-`opencv-contrib-python` for the OpenCV 5 feature-factory layout. Tests exercise
-the installed BRISK/AKAZE/ORB/SIFT factories and expected descriptor types.
+With saving enabled, the script writes `selection.yaml`. Coordinates in that file refer to the image displayed in the picker. With `AUTO_CROP = True`, the script maps the selected lines back to the original image before analysis and draws the exported `roi.png` there. Reuse selection coordinates with the same crop and image geometry. If you set `AUTO_CROP = False`, use coordinates in the original image instead. For the notebook controls, see [Jupyter notebooks](Jupyter-Notebook-Examples).

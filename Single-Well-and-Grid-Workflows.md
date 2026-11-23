@@ -1,78 +1,30 @@
-# Single-well and grid workflows
+# Selection and image handling
 
-Branch preview: `feature/single-well-analysis`, pushed commit `5db81d4`.
-These APIs are documented from that branch; installation from PyPI or `dev`
-does not imply that they are available there yet.
+QUEL-QAL v0.3.0 includes interactive tools for choosing well centers and resolution lines. Start with the [Python script index](Python-Script-Examples) for terminal commands or the [Jupyter notebook index](Jupyter-Notebook-Examples) for browser instructions.
 
-The new workflows let you select a single emitter, complete an RCS/RDS well
-grid from anchors, and place USAF line profiles interactively. Product lookup
-provides target-specific labels from a SKU or serial number.
+| Task | Guide |
+| --- | --- |
+| Complete a concentration or depth grid from a few wells | [Interactive well grids](Interactive-Well-Grids) |
+| Measure one or a few wells manually | [Manual wells and a background Control](Interactive-Well-Grids#measure-a-partial-target) |
+| Adjust USAF chart lines and see the profiles update | [Interactive resolution analysis](Interactive-Resolution-Analysis) |
+| Select a single emitter on a light frame | [Radiometric emitter target analysis](Radiometric-Emitter-Target-Analysis) |
+| Match well labels to a target SKU or serial | [Target preset lookup](Target-Preset-Lookup) |
 
-| Workflow | Guide | Example in the pushed branch |
-| --- | --- | --- |
-| Concentration and depth grids | [Interactive well grids](Interactive-Well-Grids) | `qal/examples/concentration_rcs/concentration_gui_example.py`; `qal/examples/depth_rds/depth_gui_example.ipynb` |
-| USAF resolution profiles | [Interactive resolution analysis](Interactive-Resolution-Analysis) | `qal/examples/resolution_rrt/rrt_gui_example.py` |
-| Single RET emitter | [Product lookup and RET](Product-Lookup-and-RET) | `qal/examples/radiometric_emitter_ret/ret_gui_example.py` |
-
-## Reading images
+## Read an image for analysis
 
 ```python
-from qal.util import load_grayscale_image, describe_stored_values, to_grayscale
-from skimage import io
+from qal.util import describe_stored_values, load_grayscale_image
 
 image = load_grayscale_image("target.tiff")
 print(describe_stored_values(image).summary())
-
-# If a color measurement should use luminance rather than channel zero:
-color = io.imread("target.png")
-gray = to_grayscale(color, method="rgb2gray")
 ```
 
-`load_grayscale_image` retains stored samples: 0–255 in a `uint16` TIFF stays
-0–255. Its default color policy selects the first channel, including RGBA
-images; it does not choose the brightest channel. Choose the scientifically
-appropriate channel or call `to_grayscale` explicitly before analysis.
-`to_grayscale` supports RGB average, scikit-image luminance, and a callable;
-the built-in conversions restore the source dtype.
+The loader preserves stored grayscale values and dtype. For example, a `uint16` TIFF with samples from 0 to 255 keeps those values. RGB images are converted to floating-point luminance using scikit-image's weights. RGBA inputs are composited onto white first. For a grayscale multi-page stack, the loader normally uses the first page. Select the intended channel or page explicitly for a dataset with an unusual axis layout. A last dimension of 3 or 4 is interpreted as color.
 
-The added compatibility tests exercise 8-bit TIFF/PNG/BMP, 16-bit TIFF/PNG,
-RGB TIFF/PNG/BMP, decoded JPEG, and ordinary grayscale multipage TIFFs.
-JPEG acceptance does not make lossy data equivalent to an acquisition TIFF.
-Stored-value preservation and normalized dtype conversion are different
-operations; see [scikit-image's dtype guide](https://scikit-image.org/docs/stable/user_guide/data_types.html).
+For channel-specific work, extract the acquisition channel before analysis. Keep original grayscale acquisitions where quantitative stored intensities matter. JPEG compression can alter pixel values. The v0.3.0 utilities also include corner-overlay detection and removal for images with labels or graphics near the corners. Inspect the affected area before measuring. [v0.3.0 image utilities](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/util/_image.py)
 
-The loader uses a shape heuristic: a last dimension of 3 or 4 denotes color.
-A grayscale stack whose width is 3 or 4 is ambiguous; index that stack explicitly.
-Color multipage stacks and singleton spatial dimensions need explicit
-selection before using this loader. OME axes, arbitrary channel layouts,
-calibration metadata, and ImageJ/Fiji equivalence have not been validated.
+## Save and reuse selections
 
-## What the pictures demonstrate
+The grid and RRT examples save confirmed selections in YAML or JSON. Use saved coordinates on images with matching dimensions, orientation, and registration. For a cropped RRT chart, use the same crop geometry when reusing its coordinates. Keep the ROI overlay and statistics with the selection so you can tell which image and regions were measured.
 
-The linked pages include PNG stills and looping GIFs captured from the actual
-Matplotlib selection sessions. Mouse callbacks add and drag markers; the
-real preview and profile code renders each frame. They show figure content
-only, with no desktop or internal sample images.
-
-RCS/RDS images are generated grids with illustrative stored intensities.
-RRT uses the tracked USAF template. Neither represents a measured device
-performance result. The GIFs are scripted figure captures, not native window
-screen recordings or proof of OS/backend interoperability.
-
-## Reproducing the demonstration
-
-From the repository root, with the branch installed in the active environment:
-
-```sh
-MPLBACKEND=Agg python tools/capture_feature_demos.py
-```
-
-The capture script is part of the accompanying validation additions, separate
-from the original pushed feature set. It writes PNG/GIF assets, synthetic well
-statistics CSVs, RRT selection JSON, and a provenance manifest to `doc/wiki/images`.
-
-For interactive use, a desktop Matplotlib backend blocks until Enter. Closing
-before confirmation returns `None`. A JupyterLab/ipympl session returns a
-session object immediately; run the next analysis step after confirmation.
-VS Code/Cursor notebook handling attempts a native window. Native backends and
-notebook frontends still need a manual platform smoke test.
+Figures labeled as scripted captures show the release's Matplotlib figure after simulated selections. Older guide animations show a synthetic well grid or the USAF template and are labeled where they appear. Acquisition results in this wiki come from the repository samples identified in their captions.

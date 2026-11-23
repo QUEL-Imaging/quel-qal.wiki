@@ -10,7 +10,23 @@ The lung phantom is a 3D-printed lung resection, pictured below. It consists of 
 <br/>
 
 # Quick Start
-The following block of code can be used to analyze an image of the lung phantom and calculate metrics about the fluorescent inclusions. In addition to the qal library, it uses the scikit-image library (https://scikit-image.org/) to read in the image. If working in an iPython notebook, see note at the bottom of [Extracting lung phantom metrics](#extracting-lung-phantom-metrics) before running this block of code.
+After [setting up QUEL-QAL](Getting-Started), run the packaged lung phantom example from the repository root.
+
+```text
+python -m qal.examples.lung_phantom.lung_phantom_example
+```
+
+The script loads the built-in test image, shows registration progress, and measures the inclusions. Inspect the final overlay to verify that the inclusion and background regions align. With saving enabled, `Phantom_summary_metrics.xlsx` and `Phantom_metrics.xlsx` appear in `qal/examples/lung_phantom/lung_phantom_example_results/`. For your own `IMAGE_PATH`, look beside the input file. You can set `SHOW_PROGRESS = False` to skip the live registration display.
+
+![Lung phantom optimization display with reference, warped image, and joint histogram](images/v030-lung-progress.png)
+
+*Registration progress figure from the v0.3.0 built-in test image.*
+
+![Registered inclusion and background masks overlaid on the test image](images/v030-lung-overlay.png)
+
+*Final registration overlay on the v0.3.0 test image.*
+
+For custom registration, the following Python excerpt uses the analyzer's default starting parameters. To reproduce the bundled script's result, use the script's initial scale, rotation, and translation values.
 ```python
 from skimage import io
 from qal import LungPhantom
@@ -264,12 +280,12 @@ lung_phantom.create_reference_mask(im_phantom, im_inclusions, inclusion_rad=1, v
 
 # Examples
 ## Extracting lung phantom metrics
-The image used in this example is downloaded from the repository but can also be located: **qal/data/lung_test_image/lung_test_image.tiff**. First, the necessary imports are made:
+The image used in this example is downloaded from the repository but can also be located: **qal/data/lung_phantom/lung_test_image/lung_test_image.tiff**. First, the necessary imports are made:
 ```python
 from qal.data import lung_test_image
 from qal import LungPhantom
 ```
-The input image is downloaded and then analyzed to obtain metrics. In this example, the metrics are not saved to Excel files, so `save_dir` is `None`. <span style="color:darkorange">**NOTE: If working with an iPython notebook, you will need to use `lung_phantom.initialize_progress_figure()` as the last line of code within a cell before calling `get_inclusions_stats()` in the next cell.**</span>
+The input image is downloaded and then analyzed to obtain metrics. In this example, the metrics are not saved to Excel files, so `save_dir` is `None`. <span style="color:darkorange">**NOTE: If working with an iPython notebook, you will need to use `lung_phantom.initialize_progress_figure()` as the last line of code within a cell before calling `get_inclusion_stats()` in the next cell.**</span>
 ```python
 im = lung_test_image()
 
@@ -334,8 +350,21 @@ Process finished with exit code 0
 <br/>
 
 ## Updating reference image
-This example updates the reference image and mask used by the `LungPhantom` class. The images used are the original images that created the reference, and are located in the repository at: **qal/data/lung_reference_source**. Hence, this example can be run without fear of changing the default reference images. First, the necessary imports are made:
+Generate a reference image, mask, and inclusion metadata with the built-in phantom body and inclusion image pair.
+
+```text
+python -m qal.examples.lung_phantom.create_lung_reference
+```
+
+The source images are in `qal/data/lung_phantom/lung_reference_source/`. The example saves `Lung_reference_image.tiff`, `Lung_reference_mask.png`, and `Inclusions_info.pkl` in `qal/examples/lung_phantom/create_lung_reference_results/` when `SAVE_RESULTS = True`. For your own pair, set `IMAGE_PATH` and `INCLUSIONS_IMAGE_PATH`.
+
+![Reference mask generated for the built-in lung phantom](images/v030-lung-reference-mask.png)
+
+v0.3.0 also includes [lung digital-twin data](https://github.com/QUEL-Imaging/quel-qal/tree/v0.3.0/qal/data/lung_phantom), including geometry, masks, and images for the all-inclusion and 10 mm cylinder models. The image analysis above uses the lung test image and the reference mask.
+
+The following Python excerpt shows how to select the inputs and set an output directory.
 ```python
+from pathlib import Path
 from qal.data import lung_reference
 from qal import LungPhantom
 ```
@@ -346,7 +375,10 @@ im_phantom, im_inclusions = lung_reference()
 Finally, the new reference is created and saved:
 ```python
 lung_phantom = LungPhantom()
-lung_phantom.create_reference_mask(im_phantom, im_inclusions)
+output = Path("lung_reference_results").resolve()
+output.mkdir(exist_ok=True)
+lung_phantom.ref_dir = str(output)
+lung_phantom.create_reference_mask(im_phantom, im_inclusions, save=True)
 ```
 Upon running these lines of code, the following is printed to the screen:
 ```

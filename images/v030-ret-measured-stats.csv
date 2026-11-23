@@ -1,0 +1,2 @@
+well,x,y,ROI Diameter,Analyzed ROI Diameter,mean intensity,standard deviation,baseline source,dark frame x,dark frame y,dark frame mean intensity,dark frame standard deviation,mean intensity baselined,CNR,CNR pass
+RET,2165.5021464345336,1388.1797638922012,253.0,126.5,51587.939847231064,1266.7988818072752,dark_frame,2165.5021464345336,1388.1797638922012,496.83545512412473,9.553543210437804,51091.104392106936,5347.869713541142,True

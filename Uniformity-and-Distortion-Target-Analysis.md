@@ -7,6 +7,27 @@ The RUD target consists of a grid of fluorescent wells on a square background of
 
 <br/>
 
+## Run the v0.3.0 examples
+
+After [setting up QUEL-QAL](Getting-Started), run a command from the repository root. The uniformity scripts use built-in well images from a relatively flat or a non-uniform system. The distortion scripts compare the full field of view and a subregion.
+
+```text
+python -m qal.examples.uniformity_distortion_rud.uniformity_good_system_example
+python -m qal.examples.uniformity_distortion_rud.uniformity_poor_system_example
+python -m qal.examples.uniformity_distortion_rud.distortion_full_fov_example
+python -m qal.examples.uniformity_distortion_rud.distortion_sub_fov_example
+```
+
+For your own acquisitions, set the script's local `image_dir` to the folder containing the target images. Use images with matching dimensions. The shipped distortion scripts display figures with `save=False`. The distortion notebook lets you inspect detections and writes plots and CSVs when `SAVE_RESULTS = True`. [Jupyter notebook examples](Jupyter-Notebook-Examples)
+
+![First RUD image with the notebook's detected wells marked in green](images/v030-rud-notebook-wells.png)
+
+![Distortion map exported by the RUD notebook](images/v030-rud-notebook-distortion.png)
+
+*The detection check and distortion map use the notebook's default built-in image folder.*
+
+<!-- Figure placeholder: side-by-side comparison of the saved distortion map and image-height plot for the subregion run. -->
+
 # Uniformity Analysis
 ## Quick Start
 The following block of code can be used to obtain fluorescence uniformity profiles from well-taken images (see the RUD use guide) on a reasonably-uniform imaging system. The outputs will be stored a subfolder called "Surface Representation" created within the input data folder. The input folder must contain images of the same size. Continue reading this document for an understanding of the process and how to adapt it. If working in an iPython notebook, see note at the bottom of [Step 3 - Visualization](#step-3---visualization) before running this block of code.
