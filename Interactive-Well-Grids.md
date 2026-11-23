@@ -7,8 +7,8 @@ The Reference Concentration Target (RCS) and Reference Depth Target (RDS) share 
 From the repository root, run the example for your target with the environment active.
 
 ```text
-python -m qal.examples.concentration_rcs.concentration_gui_example
-python -m qal.examples.depth_rds.depth_gui_example
+python qal/examples/concentration_rcs/concentration_gui_example.py
+python qal/examples/depth_rds/depth_gui_example.py
 ```
 
 1. Wait for the sample image and the coordinate table. In the default `manual_live_preview` mode, the clicks are the centers used to fit the grid.

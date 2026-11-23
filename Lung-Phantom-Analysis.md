@@ -10,10 +10,10 @@ The lung phantom is a 3D-printed lung resection, pictured below. It consists of 
 <br/>
 
 # Quick Start
-After [setting up QUEL-QAL](Getting-Started), run the packaged lung phantom example from the repository root.
+After [setting up QUEL-QAL](Getting-Started), run the packaged lung phantom example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
-python -m qal.examples.lung_phantom.lung_phantom_example
+python qal/examples/lung_phantom/lung_phantom_example.py
 ```
 
 The script loads the built-in test image, shows registration progress, and measures the inclusions. Inspect the final overlay to verify that the inclusion and background regions align. With saving enabled, `Phantom_summary_metrics.xlsx` and `Phantom_metrics.xlsx` appear in `qal/examples/lung_phantom/lung_phantom_example_results/`. For your own `IMAGE_PATH`, look beside the input file. You can set `SHOW_PROGRESS = False` to skip the live registration display.
@@ -353,7 +353,7 @@ Process finished with exit code 0
 Generate a reference image, mask, and inclusion metadata with the built-in phantom body and inclusion image pair.
 
 ```text
-python -m qal.examples.lung_phantom.create_lung_reference
+python qal/examples/lung_phantom/create_lung_reference.py
 ```
 
 The source images are in `qal/data/lung_phantom/lung_reference_source/`. The example saves `Lung_reference_image.tiff`, `Lung_reference_mask.png`, and `Inclusions_info.pkl` in `qal/examples/lung_phantom/create_lung_reference_results/` when `SAVE_RESULTS = True`. For your own pair, set `IMAGE_PATH` and `INCLUSIONS_IMAGE_PATH`.

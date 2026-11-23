@@ -20,11 +20,11 @@ Use the full label if a fragment is ambiguous. A complete identifier that looks 
 
 ## Save the lookup result
 
-To save a YAML export beside the example script, [download the example files](Getting-Started#get-the-example-files) and run these commands from the extracted folder with the environment active.
+To save a YAML export beside the example script, [download the example files](Getting-Started#get-the-example-files) and run these commands from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with `.venv` active.
 
 ```text
-python -m qal.examples.general.target_preset_lookup_example V3-ICG-ST03-RDS000
-python -m qal.examples.general.target_preset_lookup_example RCS-ICG --all --output-dir lookup_results
+python qal/examples/general/target_preset_lookup_example.py V3-ICG-ST03-RDS000
+python qal/examples/general/target_preset_lookup_example.py RCS-ICG --all --output-dir lookup_results
 ```
 
 The example writes `target_lookup.yaml` with the query, any diagnostic, and the matched presets. The default folder is `qal/examples/general/target_preset_lookup_example_results/`. [Example YAML export for the depth serial](images/v030-target-lookup.yaml) Pass `--no-save` if you only want to read the terminal output. Use `python -m qal.util` for the family filter.
@@ -33,11 +33,11 @@ The example writes `target_lookup.yaml` with the query, any diagnostic, and the 
 
 ## Use a preset for image analysis
 
-Open the SKU-driven [concentration](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/concentration_rcs/concentration_sku_gui_example.py) or [depth](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/depth_rds/depth_sku_gui_example.py) script. Set `TARGET_SERIAL` to the SKU or serial when using your own image. Keep the built-in image and its matching identifier together for the first run. Run the matching command from the extracted release folder or your checkout.
+Open the SKU-driven [concentration](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/concentration_rcs/concentration_sku_gui_example.py) or [depth](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/depth_rds/depth_sku_gui_example.py) script. Set `TARGET_SERIAL` to the SKU or serial when using your own image. Keep the built-in image and its matching identifier together for the first run. Run the matching command from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
-python -m qal.examples.concentration_rcs.concentration_sku_gui_example
-python -m qal.examples.depth_rds.depth_sku_gui_example
+python qal/examples/concentration_rcs/concentration_sku_gui_example.py
+python qal/examples/depth_rds/depth_sku_gui_example.py
 ```
 
 Check the printed preset, then follow the [well grid instructions](Interactive-Well-Grids). With saving enabled, `target.yaml` records the query and preset alongside the ROI, statistics, curve, and selection. The notebook for lookup is listed with the [Jupyter notebook examples](Jupyter-Notebook-Examples).

@@ -6,10 +6,10 @@ The Radiometric Emitter Target (RET) provides a stable light source with a known
 
 ## Quick start
 
-After [setting up QUEL-QAL](Getting-Started), run this command from the repository root.
+After [setting up QUEL-QAL](Getting-Started), run this command from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
-python -m qal.examples.radiometric_emitter_ret.ret_gui_example
+python qal/examples/radiometric_emitter_ret/ret_gui_example.py
 ```
 
 1. Keep the default sample light and dark frames for the first run.
@@ -48,7 +48,7 @@ Use your light acquisition as `IMAGE_PATH` and its matched dark acquisition as `
 ## Run the automatic and light-frame-only examples
 
 ```text
-python -m qal.examples.radiometric_emitter_ret.ret_light_frame_automatic_analysis_example
+python qal/examples/radiometric_emitter_ret/ret_light_frame_automatic_analysis_example.py
 ```
 
 The automatic script starts with `ret_sample_1_lf()` and `ret_sample_1_df()`. For the other built-in acquisition, import `ret_sample_2_lf` and `ret_sample_2_df` from `qal.data` in the script and use them together. For light-only analysis, set `DARK_FRAME_PATH = None`. The CSV then contains the location and raw light-frame measurements. Baselining and CNR require a dark frame.

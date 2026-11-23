@@ -4,7 +4,7 @@ The RRT picker places line profiles on a USAF 1951 chart. Use it to check where 
 
 ## Place registration markers
 
-1. Run `python -m qal.examples.resolution_rrt.resolution_gui_example` from the repository root with the environment active. The default `AUTO_CROP = True` straightens the chart for selection.
+1. Run `python qal/examples/resolution_rrt/resolution_gui_example.py` from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with the environment active. The default `AUTO_CROP = True` straightens the chart for selection.
 2. Place the first marker at the **top-left corner of the top bar of Group 0, Element 2**. Place the second at the **bottom-right corner of the bottom bar of Group 0, Element 1**. Use the chart diagram in the window for orientation.
 3. Drag each marker until it sits on its intended corner. The three lines, the sampled intensity profiles, and the contrast estimates update together.
 4. Press **Enter** when both markers are in place. Closing a finished selection also confirms it. Closing before all points are placed discards it.

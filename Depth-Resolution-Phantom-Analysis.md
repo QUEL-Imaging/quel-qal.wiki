@@ -6,10 +6,10 @@ The Depth Resolution Phantom (DR) has a channel that runs through increasing dep
 
 ## Quick start
 
-After [setting up QUEL-QAL](Getting-Started), run this command from the repository root.
+After [setting up QUEL-QAL](Getting-Started), run this command from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
-python -m qal.examples.depth_resolution_dr.depth_resolution_example
+python qal/examples/depth_resolution_dr/depth_resolution_example.py
 ```
 
 1. Start with `dr_sample1()`. Wait for the crop window.

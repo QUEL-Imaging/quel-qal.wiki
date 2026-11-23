@@ -58,7 +58,7 @@ In the same terminal, look up the example ICG concentration target by its SKU.
 python -m qal.util RCS-ICG-ST01-QUEL03
 ```
 
-The output shows the product name and well labels, including the 1000 nM well and the Control. [Target preset lookup](Target-Preset-Lookup)
+On the first run, allow about 30 seconds for QUEL-QAL to start. Later runs often start faster. The output shows the product name and well labels, including the 1000 nM well and the Control. [Target preset lookup](Target-Preset-Lookup)
 
 ## Get the example files
 
@@ -67,16 +67,26 @@ Start with one example. The script and notebook guides show where to get the fil
 - [Run a Python script](Python-Script-Examples#run-your-first-image-analysis) to analyze the supplied concentration image from the terminal.
 - [Run a Jupyter notebook](Jupyter-Notebook-Examples) to work through the code and view the results cell by cell.
 
-To browse all of the examples, download the full **Source code (zip)** archive, which includes sample data and can be large. Extract it into `quel-qal-work`. The extracted folder, typically `quel-qal-0.3.0`, contains `requirements.txt` and `qal`. [Download the v0.3.0 ZIP](https://github.com/QUEL-Imaging/quel-qal/archive/refs/tags/v0.3.0.zip)
+To browse all of the examples, download the ZIP of the `main` branch and extract it into `quel-qal-work`. The ZIP includes sample data and can be large. The extracted folder is named `quel-qal-main`. [Download the main-branch ZIP](https://github.com/QUEL-Imaging/quel-qal/archive/refs/heads/main.zip)
 
-QUEL Imaging supplies full-resolution **16-bit TIFF** sample images for workflows including concentration, depth, and radiometric emitter analysis. When an example needs a sample that is missing locally, QUEL-QAL downloads it from GitHub to your computer's cache folder. Later runs reuse the cached file. The first download needs an internet connection. Leave the built-in sample selected for your first run.
+QUEL Imaging supplies full-resolution **16-bit TIFF** sample images for workflows including concentration, depth, and radiometric emitter analysis. With the PyPI install, QUEL-QAL downloads a sample from GitHub to your computer's cache folder when the example first needs it. Later runs reuse the cached file. The first download needs an internet connection. Leave the built-in sample selected for your first run.
+
+### Run scripts from the repository root
+
+Run commands that start with `python qal/examples/` from the **repository root**, the folder that contains `qal` and `requirements.txt`. If you extracted the ZIP into `quel-qal-work`, run this command from `quel-qal-work` with `.venv` active.
+
+```text
+cd quel-qal-main
+```
+
+If you cloned the repository, the equivalent folder is `quel-qal`. If your terminal is already in `qal/examples`, run `cd ..` twice to reach the repository root before running a script path.
 
 ### Install from a GitHub checkout (optional)
 
-Use this path if you want to install or edit the QUEL-QAL source code. Install Git, then run the following from the folder where you want to keep the checkout. Git may say that the checkout is in a “detached HEAD” state. This is expected for a release tag. [Git installation](https://git-scm.com/install/)
+Use this path if you want to install or edit the QUEL-QAL source code. Install Git, then run the following from the folder where you want to keep the checkout. [Git installation](https://git-scm.com/install/)
 
 ```text
-git clone --branch v0.3.0 --single-branch https://github.com/QUEL-Imaging/quel-qal.git
+git clone --branch main --single-branch https://github.com/QUEL-Imaging/quel-qal.git
 cd quel-qal
 ```
 
@@ -104,6 +114,7 @@ git lfs pull
 | --- | --- |
 | The Python command is missing | Reopen your terminal after installing Python. Run `python3.14 --version` on macOS/Linux or `py -3.14 --version` on Windows. |
 | Python cannot import `qal` | Activate the `.venv` you installed QUEL-QAL into. Run `python -m pip show quel-qal` in that terminal to check the installation. |
+| Python says it can't open a script file | Check that the path starts from your current folder. For commands that start with `python qal/examples/`, use the [repository root](#run-scripts-from-the-repository-root). |
 | `requirements.txt` cannot be found during a source install | Change into the cloned `quel-qal` folder before running the install commands. |
 | An example reports that it cannot fetch a sample | Check your internet connection and access to GitHub, then retry. |
 | A sample in your clone opens as a text pointer | Follow [the Git LFS steps](#download-the-sample-files-into-the-checkout-optional) to open the original image directly. |

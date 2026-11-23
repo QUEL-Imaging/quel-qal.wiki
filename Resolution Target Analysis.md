@@ -6,10 +6,10 @@ The Reference Resolution Target (RRT) uses a negative USAF 1951 chart with a flu
 
 ## Quick Start
 
-Run the released example from the repository root after [setting up QUEL-QAL](Getting-Started).
+Run the released example from the [repository root](Getting-Started#run-scripts-from-the-repository-root) after [setting up QUEL-QAL](Getting-Started).
 
 ```text
-python -m qal.examples.resolution_rrt.resolution_gui_example
+python qal/examples/resolution_rrt/resolution_gui_example.py
 ```
 
 Leave `res_sample_1()` and `AUTO_CROP = True` for the first run. The crop helps you place the two registration points. The analysis samples the original image. Use [Interactive resolution analysis](Interactive-Resolution-Analysis) for the exact corners, manual line placement, and saved selections. To work in a browser, use the RRT entry in [Jupyter notebooks](Jupyter-Notebook-Examples).

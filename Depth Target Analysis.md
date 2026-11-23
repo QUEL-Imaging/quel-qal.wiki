@@ -10,10 +10,10 @@ The RDS target consists of nine wells of fluorescent material buried beneath var
 
 # Quick Start
 
-After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the repository root.
+After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
-python -m qal.examples.depth_rds.depth_automatic_example
+python qal/examples/depth_rds/depth_automatic_example.py
 ```
 
 The script loads `depth_sample_1()`, detects the wells, completes the 3×3 grid, and shows the ROI overlay and depth sensitivity curve. Close displayed figures when you are ready to continue. Open `qal/examples/depth_rds/depth_automatic_example_results/` for `roi.png`, `depth.png`, `stats.csv`, and `target.yaml`. With your own image path, look beside that image instead.
@@ -27,8 +27,8 @@ The script loads `depth_sample_1()`, detects the wells, completes the 3×3 grid,
 Run the GUI example to place three well centers and inspect the inferred grid. Run the SKU example when you have an identifier from a target label.
 
 ```text
-python -m qal.examples.depth_rds.depth_gui_example
-python -m qal.examples.depth_rds.depth_sku_gui_example
+python qal/examples/depth_rds/depth_gui_example.py
+python qal/examples/depth_rds/depth_sku_gui_example.py
 ```
 
 Keep the built-in sample and its matching preset the first time through. For your own acquisition, use `IMAGE_PATH` and choose the matching `TARGET_TAG` or set `TARGET_SERIAL` in the SKU example. Changing the fluorophore name in the plot only changes the legend. The preset supplies the well labels in the correct order. [Interactive well grid controls](Interactive-Well-Grids) · [Target preset lookup](Target-Preset-Lookup)

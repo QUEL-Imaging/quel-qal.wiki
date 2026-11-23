@@ -9,13 +9,13 @@ The RUD target consists of a grid of fluorescent wells on a square background of
 
 ## Run the v0.3.0 examples
 
-After [setting up QUEL-QAL](Getting-Started), run a command from the repository root. The uniformity scripts use built-in well images from a relatively flat or a non-uniform system. The distortion scripts compare the full field of view and a subregion.
+After [setting up QUEL-QAL](Getting-Started), run a command from the [repository root](Getting-Started#run-scripts-from-the-repository-root). The uniformity scripts use built-in well images from a relatively flat or a non-uniform system. The distortion scripts compare the full field of view and a subregion.
 
 ```text
-python -m qal.examples.uniformity_distortion_rud.uniformity_good_system_example
-python -m qal.examples.uniformity_distortion_rud.uniformity_poor_system_example
-python -m qal.examples.uniformity_distortion_rud.distortion_full_fov_example
-python -m qal.examples.uniformity_distortion_rud.distortion_sub_fov_example
+python qal/examples/uniformity_distortion_rud/uniformity_good_system_example.py
+python qal/examples/uniformity_distortion_rud/uniformity_poor_system_example.py
+python qal/examples/uniformity_distortion_rud/distortion_full_fov_example.py
+python qal/examples/uniformity_distortion_rud/distortion_sub_fov_example.py
 ```
 
 For your own acquisitions, set the script's local `image_dir` to the folder containing the target images. Use images with matching dimensions. The shipped distortion scripts display figures with `save=False`. The distortion notebook lets you inspect detections and writes plots and CSVs when `SAVE_RESULTS = True`. [Jupyter notebook examples](Jupyter-Notebook-Examples)
