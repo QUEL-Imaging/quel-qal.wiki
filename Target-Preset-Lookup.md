@@ -4,7 +4,7 @@ A preset describes a product variant. It can include the target family, well lab
 
 ## Look up a SKU or serial in the terminal
 
-From the repository root, with the [virtual environment active](Getting-Started), try these commands.
+With the [QUEL-QAL environment active](Getting-Started), try these commands from your terminal.
 
 ```text
 python -m qal.util RCS-ICG-ST01-QUEL03
@@ -20,6 +20,8 @@ Use the full label if a fragment is ambiguous. A complete identifier that looks 
 
 ## Save the lookup result
 
+To save a YAML export beside the example script, [download the example files](Getting-Started#get-the-example-files) and run these commands from the extracted folder with the environment active.
+
 ```text
 python -m qal.examples.general.target_preset_lookup_example V3-ICG-ST03-RDS000
 python -m qal.examples.general.target_preset_lookup_example RCS-ICG --all --output-dir lookup_results
@@ -31,7 +33,7 @@ The example writes `target_lookup.yaml` with the query, any diagnostic, and the 
 
 ## Use a preset for image analysis
 
-Open the SKU-driven [concentration](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/concentration_rcs/concentration_sku_gui_example.py) or [depth](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/depth_rds/depth_sku_gui_example.py) script. Set `TARGET_SERIAL` to the SKU or serial when using your own image. Keep the built-in image and its matching identifier together for the first run. Run the matching command from the repository root.
+Open the SKU-driven [concentration](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/concentration_rcs/concentration_sku_gui_example.py) or [depth](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/depth_rds/depth_sku_gui_example.py) script. Set `TARGET_SERIAL` to the SKU or serial when using your own image. Keep the built-in image and its matching identifier together for the first run. Run the matching command from the extracted release folder or your checkout.
 
 ```text
 python -m qal.examples.concentration_rcs.concentration_sku_gui_example

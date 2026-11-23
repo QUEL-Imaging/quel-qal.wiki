@@ -1,37 +1,25 @@
 # Getting started with QUEL-QAL v0.3.0
 
-These steps take you from a computer with no QUEL-QAL installation to the repository examples. Enter each command in your terminal and wait for it to finish. Use **Terminal** on macOS or Linux, or **PowerShell** on Windows. The **repository root** is the `quel-qal` folder containing `requirements.txt` and the `qal` folder.
+Install QUEL-QAL from the Python Package Index (PyPI), then try a target lookup. When you're ready to analyze an image, download the example scripts or notebooks and run them in the same Python environment.
 
-## 1. Install the prerequisites
+## Install from PyPI
 
-- Install **Python 3.14** for this walkthrough. The release's pinned dependencies were tested with Python 3.12–3.14. The commands explicitly select 3.14 so that a newer system Python does not get picked by accident. On Linux, use your distribution's Python 3.14 packages, including its venv package if provided separately. [Python downloads](https://www.python.org/downloads/)
-- Install **Git** and **Git LFS**. Git downloads the repository and Git LFS retrieves the full-size sample files. If your Git installer included Git LFS, the version check below will find it. [Git installation](https://git-scm.com/install/) · [Git LFS installation](https://git-lfs.com/)
+### 1. Install Python 3.14
 
-Open a new terminal. On macOS/Linux, run `python3.14 --version`. On Windows, run `py -3.14 --version`. Check that the result starts with `Python 3.14`. Then run these commands on either platform.
+Use Python 3.14 for this walkthrough. The release was tested with Python 3.12–3.14. On Linux, install your distribution's Python 3.14 packages, including its virtual environment package if it is provided separately. [Python downloads](https://www.python.org/downloads/)
 
-```text
-git --version
-git lfs version
-```
+### 2. Create and activate a virtual environment
 
-## 2. Download the v0.3.0 repository and sample files
-
-Go to a folder where you want to keep the project, such as your Documents folder. For example, use `cd ~/Documents` if that folder exists. Run these commands on either platform.
+Open **Terminal** on macOS or Linux, or **PowerShell** or **Command Prompt** on Windows. Create a folder to keep the environment and example files together, then enter it.
 
 ```text
-git lfs install
-git clone --branch v0.3.0 --single-branch https://github.com/QUEL-Imaging/quel-qal.git
-cd quel-qal
-git lfs pull
+mkdir quel-qal-work
+cd quel-qal-work
 ```
 
-Git may report a “detached HEAD” state. This is expected when you check out a release tag. If Git LFS reports a download failure, check your connection and retry `git lfs pull` from inside `quel-qal`. A ZIP download can contain text pointers in place of full-size sample images, so use the clone above for the examples.
+A virtual environment is a folder that holds the Python packages for this project. Use the commands for your terminal to create and activate the `.venv` environment.
 
-## 3. Create and activate a virtual environment
-
-Stay in the repository root. A virtual environment holds this project's Python packages. Create it once and activate it each time you open a new terminal for this project.
-
-**macOS/Linux**
+**macOS or Linux**
 
 ```bash
 python3.14 -m venv .venv
@@ -45,50 +33,78 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks script activation, open **Command Prompt** in the same repository folder and run `.venv\Scripts\activate.bat`. In PowerShell you can also replace `python` in the remaining commands with `.\.venv\Scripts\python.exe`.
+**Windows Command Prompt**
 
-Check which Python will receive the install.
-
-```text
-python -c "import sys; print(sys.executable); print(sys.version.split()[0])"
-python -m pip --version
+```bat
+py -3.14 -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-Both paths should point inside the repository's `.venv` folder.
+If PowerShell blocks activation, open Command Prompt in the same folder and run only the Command Prompt activation line.
 
-## 4. Install the dependencies, then install QUEL-QAL from this checkout
+### 3. Install QUEL-QAL
 
-With the environment active and the terminal still in `quel-qal`, run these commands one at a time.
+Run this command in the same terminal, with `.venv` active. It installs QUEL-QAL and the packages it needs. [QUEL-QAL v0.3.0 on PyPI](https://pypi.org/project/quel-qal/0.3.0/)
+
+```text
+python -m pip install quel-qal==0.3.0
+```
+
+## Try a target lookup
+
+In the same terminal, look up the example ICG concentration target by its SKU.
+
+```text
+python -m qal.util RCS-ICG-ST01-QUEL03
+```
+
+The output shows the product name and well labels, including the 1000 nM well and the Control. [Target preset lookup](Target-Preset-Lookup)
+
+## Get the example files
+
+Start with one example. The script and notebook guides show where to get the file and how to run it in the same `.venv`.
+
+- [Run a Python script](Python-Script-Examples#run-your-first-image-analysis) to analyze the supplied concentration image from the terminal.
+- [Run a Jupyter notebook](Jupyter-Notebook-Examples) to work through the code and view the results cell by cell.
+
+To browse all of the examples, download the full **Source code (zip)** archive, which includes sample data and can be large. Extract it into `quel-qal-work`. The extracted folder, typically `quel-qal-0.3.0`, contains `requirements.txt` and `qal`. [Download the v0.3.0 ZIP](https://github.com/QUEL-Imaging/quel-qal/archive/refs/tags/v0.3.0.zip)
+
+QUEL Imaging supplies full-resolution **16-bit TIFF** sample images for workflows including concentration, depth, and radiometric emitter analysis. When an example needs a sample that is missing locally, QUEL-QAL downloads it from GitHub to your computer's cache folder. Later runs reuse the cached file. The first download needs an internet connection. Leave the built-in sample selected for your first run.
+
+### Install from a GitHub checkout (optional)
+
+Use this path if you want to install or edit the QUEL-QAL source code. Install Git, then run the following from the folder where you want to keep the checkout. Git may say that the checkout is in a “detached HEAD” state. This is expected for a release tag. [Git installation](https://git-scm.com/install/)
+
+```text
+git clone --branch v0.3.0 --single-branch https://github.com/QUEL-Imaging/quel-qal.git
+cd quel-qal
+```
+
+Inside the cloned `quel-qal` folder, [create and activate a fresh `.venv`](#2-create-and-activate-a-virtual-environment) using the two commands for your terminal. Then install the dependencies and the local package.
 
 ```text
 python -m pip install -r requirements.txt
-python -m pip install -c requirements-constraints.txt -e .
-python -m pip check
-python -m pip show quel-qal
+python -m pip install -e .
 ```
 
-The first command installs the tested dependency versions. In the second command, the dot means “install from the current folder” and `-e` keeps the installation linked to this checkout. `pip check` should report `No broken requirements found.` The package information should show `Version: 0.3.0` and an editable project location pointing at your `quel-qal` folder.
+The second command is an editable install. It links Python to the source files in this checkout.
 
-## 5. Run a quick check
+#### Download the sample files into the checkout (optional)
+
+If you want to open the original samples directly from `qal/data` or use the checkout offline, install Git LFS and run these commands inside the checkout. The examples can also fetch the images they need through the cache. [Git LFS installation](https://git-lfs.com/)
 
 ```text
-python -m qal.examples.general.target_preset_lookup_example --no-save
+git lfs install
+git lfs pull
 ```
-
-This prints the preset for an example ICG depth target. Next, try the automatic concentration example in [Python scripts](Python-Script-Examples) or install JupyterLab using [Jupyter notebooks](Jupyter-Notebook-Examples).
-
-When you return later, open a terminal, change into `quel-qal`, and repeat only the activation command from step 3. Use `deactivate` when you are finished.
 
 ## Troubleshooting
 
 | What you see | What to check |
 | --- | --- |
-| The Python or Git command is missing | Reopen your terminal after installation and repeat step 1. |
-| `requirements.txt` cannot be found | Use `pwd` on macOS/Linux or `Get-Location` in PowerShell to check that you are inside `quel-qal`. |
-| Pip reports that it cannot find a wheel or satisfy the pins | Check the interpreter path and version from step 3. If you created the environment with another version, create a fresh one with Python 3.14. |
-| A sample image cannot be opened or contains `version https://git-lfs.github.com/spec/v1` | Run `git lfs pull` from the repository root and retry the example. |
-| A selection window never appears | Run the GUI script in a graphical desktop session. If you set `MPLBACKEND=Agg`, remove that setting and relaunch. On Windows and Linux, check whether Tk is installed with `python -m tkinter`. See the [notebook picker notes](Jupyter-Notebook-Examples#if-a-picker-opens-inside-the-notebook) for JupyterLab behavior. |
-
-## Installing the library from PyPI
-
-If you only need the installed library, create and activate a separate virtual environment and run `python -m pip install quel-qal==0.3.0`. Use the GitHub walkthrough above for a browsable checkout with the tagged scripts, notebooks, and Git LFS sample files. [QUEL-QAL on PyPI](https://pypi.org/project/quel-qal/0.3.0/)
+| The Python command is missing | Reopen your terminal after installing Python. Run `python3.14 --version` on macOS/Linux or `py -3.14 --version` on Windows. |
+| Python cannot import `qal` | Activate the `.venv` you installed QUEL-QAL into. Run `python -m pip show quel-qal` in that terminal to check the installation. |
+| `requirements.txt` cannot be found during a source install | Change into the cloned `quel-qal` folder before running the install commands. |
+| An example reports that it cannot fetch a sample | Check your internet connection and access to GitHub, then retry. |
+| A sample in your clone opens as a text pointer | Follow [the Git LFS steps](#download-the-sample-files-into-the-checkout-optional) to open the original image directly. |
+| A selection window never appears | Run the script in a graphical desktop session. If you set `MPLBACKEND=Agg`, remove it and relaunch. On Windows and Linux, run `python -m tkinter` to check for Tk. See the [notebook picker notes](Jupyter-Notebook-Examples#if-a-picker-opens-inside-the-notebook) for JupyterLab. |

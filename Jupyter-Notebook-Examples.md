@@ -4,14 +4,21 @@ A Jupyter notebook is an `.ipynb` file with instructions, runnable code cells, a
 
 ## Install JupyterLab in the QUEL-QAL environment
 
-Complete [Getting started](Getting-Started), including the quick check. With the environment active and your terminal in `quel-qal`, run these commands.
+[Install QUEL-QAL](Getting-Started#install-from-pypi). On GitHub, use **Download raw file** above the notebook to save `target_preset_lookup_example.ipynb` in `quel-qal-work`. Start JupyterLab from that folder. [Target preset lookup notebook](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/qal/examples/jupyter-notebook/target_preset_lookup_example.ipynb)
+
+With your `.venv` active, install JupyterLab and its Python kernel.
 
 ```text
 python -m pip install jupyterlab ipykernel
+```
+
+If you [extracted the full release ZIP](Getting-Started#get-the-example-files), run `cd quel-qal-0.3.0` from `quel-qal-work` before launching JupyterLab. For a clone, launch from the cloned `quel-qal` folder.
+
+```text
 python -m jupyter lab
 ```
 
-Keep the terminal open while JupyterLab is running. If a browser tab does not open automatically, open the local URL printed in the terminal. Use the file browser to open `qal/examples/jupyter-notebook`, then double-click a notebook. Choose the **Python 3 (ipykernel)** kernel provided by this JupyterLab environment. A kernel is the Python process that runs your cells.
+Keep the terminal open. If a browser tab does not open automatically, open the local URL printed in the terminal. In the JupyterLab file browser, double-click the notebook you saved. For the full release or a clone, open `qal/examples/jupyter-notebook` first. Choose **Python 3 (ipykernel)** when prompted. A kernel is the Python process that runs your cells.
 
 If you use an existing JupyterLab installation, you can register this environment from the activated QUEL-QAL terminal and select **Python (QUEL-QAL v0.3.0)** in the notebook.
 

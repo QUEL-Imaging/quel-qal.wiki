@@ -2,8 +2,8 @@ Welcome to the **quel-qal** wiki! QUEL-QAL is the QUEL Quantitative Analysis Lib
 
 ## Getting Started
 
-1. [Install from GitHub](Getting-Started) to get the v0.3.0 code, examples, and sample images. Start here if you have never used Python.
-2. [Run a Python script](Python-Script-Examples) from your terminal. Start with target preset lookup or automatic concentration analysis.
+1. [Install QUEL-QAL from PyPI](Getting-Started), then try a target lookup. Start here if you have never used Python.
+2. [Run a Python script](Python-Script-Examples) from your terminal. Start with automatic concentration analysis using a supplied sample image.
 3. [Run a Jupyter notebook](Jupyter-Notebook-Examples) to work one step at a time and see the results alongside the code.
 
 ## Choose your target or workflow
