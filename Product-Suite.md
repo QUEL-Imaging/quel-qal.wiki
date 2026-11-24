@@ -1,5 +1,9 @@
 # QUEL Imaging product suite
 
+<p align="center"><img src="images/product-kit.jpg" alt="QUEL Imaging Base ICG Reference Set with concentration, depth, and resolution targets" width="430"></p>
+
+*[View the Base ICG Reference Set from QUEL Imaging](https://shop.quelimaging.com/products/base-icg-reference-set)*
+
 Identify the target on its label or paperwork, then choose the analysis guide by family. Choose the matching analysis guide to run a supplied example. [QUEL Imaging directions for use and current product information](https://shop.quelimaging.com/resources/)
 
 | Target or phantom | What it measures or provides | Analysis guide |

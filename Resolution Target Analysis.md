@@ -1,10 +1,14 @@
 # Reference Resolution Target Analysis
 
+<p align="center"><img src="images/product-rrt.jpg" alt="QUEL Imaging ICG resolution target with its USAF 1951 chart" width="360"></p>
+
+*[View the ICG resolution target from QUEL Imaging](https://shop.quelimaging.com/products/icg-resolution-target)*
+
 ## Target Description
 
 The Reference Resolution Target (RRT) uses a negative USAF 1951 chart with a fluorescent backing. Its groups and elements contain bars of different sizes. QUEL-QAL draws line profiles across these bars and calculates contrast as a function of spatial frequency. The standard three profiles cross horizontal bars, assessing resolution in the direction perpendicular to those bars. To measure the other direction, acquire a second image with the target rotated relative to the imaging system. [QUEL Imaging resolution target user guide](https://shop.quelimaging.com/resources/)
 
-## Quick Start
+## Run `resolution_gui_example.py`
 
 Run the released example from the [repository root](Getting-Started#run-scripts-from-the-repository-root) after [setting up QUEL-QAL](Getting-Started).
 
@@ -13,6 +17,10 @@ python qal/examples/resolution_rrt/resolution_gui_example.py
 ```
 
 Leave `res_sample_1()` and `AUTO_CROP = True` for the first run. The crop helps you place the two registration points. The analysis samples the original image. Use [Interactive resolution analysis](Interactive-Resolution-Analysis) for the exact corners, manual line placement, and saved selections. To work in a browser, use the RRT entry in [Jupyter notebooks](Jupyter-Notebook-Examples).
+
+<p align="center"><img src="images/v030-rrt-fluorescence-crop.png" alt="Grayscale fluorescence image of the automatically aligned USAF 1951 chart, with no lines overlaid" width="370"></p>
+
+*Automatically aligned fluorescence crop from the supplied sample. This is the view used to place the lines.*
 
 ## Review your results
 

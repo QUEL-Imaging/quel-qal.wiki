@@ -1,10 +1,14 @@
 # Depth Resolution Phantom Analysis
 
+<p align="center"><img src="images/product-dr.png" alt="QUEL Imaging FluoFlow depth-resolution phantom with flow connectors" width="430"></p>
+
+*FluoFlow depth-resolution phantom. [QUEL-QAL phantom reference](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/dr_README.md#target-description)*
+
 ## Phantom description
 
 The Depth Resolution Phantom (DR) has a channel that runs through increasing depths of tissue-mimicking material. Use it to measure signal along the channel and the apparent width of the signal at selected depths. This width is reported as **full width at half maximum (FWHM)**. [Depth-resolution method reference](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/dr_README.md)
 
-## Quick start
+## Run `depth_resolution_example.py`
 
 After [setting up QUEL-QAL](Getting-Started), run this command from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 

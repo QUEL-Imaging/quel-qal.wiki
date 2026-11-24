@@ -1,8 +1,12 @@
 # Concentration Target Analysis
 
+<p align="center"><img src="images/product-rcs.jpg" alt="QUEL Imaging standard ICG concentration sensitivity target" width="360"></p>
+
+*[View the concentration sensitivity target from QUEL Imaging](https://shop.quelimaging.com/products/icg-concentration-sensitivity-target)*
+
 The Reference Concentration Target (RCS) measures how fluorescence signal changes across a concentration series. Start with the automatic example on a supplied image. Then try the picker or use your own acquisition. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
-## Quick start
+## Run `concentration_automatic_example.py`
 After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
@@ -11,11 +15,17 @@ python qal/examples/concentration_rcs/concentration_automatic_example.py
 
 The script loads `cn_sample_1()`, detects the wells, completes the 3×3 grid, and shows the ROI overlay and concentration sensitivity curve. Close displayed figures when you are ready to continue. Open `qal/examples/concentration_rcs/concentration_automatic_example_results/` for `roi.png`, `concentration.png`, `stats.csv`, and `target.yaml`. With your own image path, look beside that image instead.
 
-![Automatic RCS example showing normalized intensity against concentration in nM](images/v030-rcs-automatic-curve.png)
+<table>
+<thead><tr><th>Fluorescence input</th><th>Sensitivity curve</th></tr></thead>
+<tbody><tr>
+<td align="center"><img src="images/v030-rcs-analysis-input.png" alt="Fluorescence acquisition of the supplied ICG-equivalent concentration target, sample 1" width="390"></td>
+<td align="center"><img src="images/v030-rcs-automatic-curve.png" alt="Normalized fluorescence intensity versus concentration in nanomolar, with the fitted curve" width="390"></td>
+</tr></tbody>
+</table>
 
 *RCS sample 1, analyzed using its ICG-equivalent preset.* The fitted curve uses the default contrast-to-noise ratio (CNR) cutoff.
 
-## Interactive selection and SKU-based examples
+## Run `concentration_gui_example.py` or `concentration_sku_gui_example.py`
 
 Run the GUI example to place three well centers and inspect the inferred grid. Run the SKU example when you have an identifier from a target label.
 

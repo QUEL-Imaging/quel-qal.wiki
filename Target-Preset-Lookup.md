@@ -1,5 +1,9 @@
 # Target preset lookup
 
+<p align="center"><img src="images/product-kit.jpg" alt="QUEL Imaging Base ICG Reference Set showing the concentration, depth, and resolution targets" width="360"></p>
+
+*[Base ICG Reference Set from QUEL Imaging](https://shop.quelimaging.com/products/base-icg-reference-set)*
+
 A preset describes a product variant. It can include the target family, well labels and units, catalog identifiers, fluorophore or wavelength, and status. Use the SKU or serial printed on your unit or paperwork before selecting wells. A serial identifies one unit. A preset supplies the shared analysis metadata for that variant. See the [product suite](Product-Suite) for the supported families.
 
 ## Look up a SKU or serial in the terminal
@@ -29,6 +33,8 @@ Use the full label if a fragment is ambiguous. A complete identifier that looks 
 </details>
 
 ## Save the lookup result
+
+### Run `target_preset_lookup_example.py`
 
 To save a YAML export beside the example script, [download the example files](Getting-Started#1-get-the-example-files) and run these commands from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with `.venv` active.
 

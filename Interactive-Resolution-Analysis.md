@@ -1,8 +1,12 @@
 # Interactive resolution analysis (RRT)
 
+<p align="center"><img src="images/product-rrt.jpg" alt="QUEL Imaging ICG reference resolution target" width="320"></p>
+
+*[View the ICG resolution target from QUEL Imaging](https://shop.quelimaging.com/products/icg-resolution-target)*
+
 The resolution picker draws lines across the horizontal bars on a USAF 1951 chart. You can see the intensity profiles update while you place the lines. [Resolution target analysis](Resolution-Target-Analysis)
 
-## Quick start
+## Run `resolution_gui_example.py`
 
 With `.venv` active, run the example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 

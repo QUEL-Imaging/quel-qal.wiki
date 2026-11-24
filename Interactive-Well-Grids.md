@@ -1,8 +1,18 @@
 # Interactive concentration and depth grids
 
+<table>
+<thead><tr><th>Concentration target (RCS)</th><th>Depth target (RDS)</th></tr></thead>
+<tbody><tr>
+<td align="center"><img src="images/product-rcs.jpg" alt="QUEL Imaging standard ICG concentration sensitivity target" width="300"></td>
+<td align="center"><img src="images/product-rds.jpg" alt="QUEL Imaging standard ICG depth sensitivity target" width="300"></td>
+</tr></tbody>
+</table>
+
+*QUEL Imaging products. [Concentration target](https://shop.quelimaging.com/products/icg-concentration-sensitivity-target) · [Depth target](https://shop.quelimaging.com/products/icg-depth-sensitivity-target)*
+
 Use the well picker when you want to guide the placement of circular measurement regions, called regions of interest (ROIs). The concentration (RCS) and depth (RDS) targets use the same picker. Their well labels and units come from the target preset. [Target preset lookup](Target-Preset-Lookup)
 
-## Quick start
+## Run `concentration_gui_example.py` or `depth_gui_example.py`
 
 With `.venv` active, choose the script for your target and run it from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
@@ -11,14 +21,14 @@ python qal/examples/concentration_rcs/concentration_gui_example.py
 python qal/examples/depth_rds/depth_gui_example.py
 ```
 
-1. Leave the built-in image and `MODE = "manual_live_preview"` selected for your first run.
-2. Click the centers of the **top-left**, **top-middle**, and **top-right** wells in that order. Each selected well is an anchor. The nine preview circles appear after the **second** click. The default run needs three anchors to finish.
+1. Open your script, keep the built-in image selected, and set `MODE = "manual_live_preview"`. Save the script and run the matching command above.
+2. Click the centers of the **top-left**, **top-middle**, and **top-right** wells in that order. Each selected well is an anchor. The nine preview circles appear after the **second** click. With the default anchor count, select three wells before confirming.
 3. Drag the `+` markers until the circles line up with the wells. The preview updates as you drag. To remove a marker, right-click near it or press **Delete/Backspace** to undo the last point.
 4. Press **Enter** when the grid looks right. In the results overlay, dashed circles show the fitted well boundaries and solid circles show the areas used to calculate intensity.
 
 ![Concentration picker showing a nine-circle preview after two anchor clicks](images/v030-well-preview-two-anchors.png)
 
-*The grid first appears when the second anchor is placed. Select the third well to finish the default example.*
+*The grid first appears when the second anchor is placed. Select the third well before pressing Enter.*
 
 ## Choose a selection mode
 
@@ -34,7 +44,9 @@ Set `MODE` near the top of the script before running it again.
 
 ![Depth sample compared across live preview, automatic refinement, and exact manual placement](images/v030-rds-mode-comparison.png)
 
-*Side-by-side reconstructions from the example outputs. Crosses mark the input clicks and circles mark the confirmed wells. In automatic refinement, the three brighter wells guide the fit. The manual panels use an explicit diameter and all nine locations.*
+*Top row shows the picker before you press Enter. The live preview uses solid rings for the anchors you placed and dashed rings for the predicted grid positions. Automatic refinement and manual coordinates show click markers during selection.*
+
+*Bottom row shows the result overlay. The outer dashed circles mark the well boundaries used by the analysis. The inner solid circles mark the pixels measured. All panels use the colors and line styles rendered by QUEL-QAL on the supplied samples.*
 
 ## Selection and measurement details
 

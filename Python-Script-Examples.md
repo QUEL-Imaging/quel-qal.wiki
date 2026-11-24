@@ -4,6 +4,8 @@ A Python script is a `.py` file. [Install QUEL-QAL](Getting-Started), then use t
 
 ## Run your first image analysis
 
+### Run `concentration_automatic_example.py`
+
 Leave the sample settings as provided. With `.venv` active, run the following from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text

@@ -1,10 +1,14 @@
 # Radiometric Emitter Target Analysis
 
+<p align="center"><img src="images/product-ret.jpg" alt="QUEL Imaging radiometric emitter target with circular light aperture" width="330"></p>
+
+*[View the radiometric emitter target from QUEL Imaging](https://shop.quelimaging.com/products/radiometric-emitter-target-ret)*
+
 ## Target description
 
 The Radiometric Emitter Target (RET) provides a stable light source with a known peak wavelength and adjustable radiance. QUEL-QAL measures the signal in one circular region of interest (ROI). With a matching dark frame, it also reports the dark-subtracted mean and contrast-to-noise ratio (CNR). [QUEL Imaging RET user guide](https://shop.quelimaging.com/resources/)
 
-## Quick start
+## Run `ret_gui_example.py`
 
 After [setting up QUEL-QAL](Getting-Started), run this command from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
@@ -50,7 +54,7 @@ Set `IMAGE_PATH` to the light acquisition and `DARK_FRAME_PATH` to its matching 
 
 *ROI from the GUI example on sample pair 1. The CSV includes the light and dark means, dark standard deviation, baselined mean, CNR, and pass flag.* [Example CSV](images/v030-ret-measured-stats.csv)
 
-## Run the automatic and light-frame-only examples
+## Run `ret_light_frame_automatic_analysis_example.py`
 
 ```text
 python qal/examples/radiometric_emitter_ret/ret_light_frame_automatic_analysis_example.py

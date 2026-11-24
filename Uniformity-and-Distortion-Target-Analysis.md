@@ -1,10 +1,16 @@
 # Uniformity and Distortion Target Analysis
 
+<p align="center"><img src="images/product-rud.jpg" alt="QUEL Imaging reference uniformity and distortion target with dense square well array" width="360"></p>
+
+*[View the uniformity and distortion target from QUEL Imaging](https://shop.quelimaging.com/products/reference-uniformity-distortion-rud-target)*
+
 The RUD target is a square grid of fluorescent wells. Use it to see whether brightness changes across an image and whether the imaging system shifts the positions of the wells. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
 With `.venv` active, choose an example and run it from the [repository root](Getting-Started#run-scripts-from-the-repository-root). The examples use the supplied image folders.
 
 ## Uniformity analysis
+
+### Run `uniformity_good_system_example.py`
 
 Start by measuring how even the fluorescence signal is across a field of view.
 
@@ -17,6 +23,8 @@ Use the intensity map and line profiles to look for bright or dim regions. The e
 ![Example uniformity map for a relatively flat imaging system](images/Fluorescence_uniformity_example_1.png)
 
 ## Distortion analysis
+
+### Run `distortion_full_fov_example.py`
 
 Start with a full-field distortion map. Review the plot to see where the positions of the wells deviate from the fitted grid.
 

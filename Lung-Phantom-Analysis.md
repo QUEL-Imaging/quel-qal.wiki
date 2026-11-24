@@ -1,10 +1,10 @@
 # Lung Phantom Analysis
 
+<p align="center"><img src="images/Lung_phantom.png" alt="QUEL Imaging lung phantom with cover lifted to show fluorescent nodules of different sizes and depths" width="330"></p>
+
 The 3D-printed lung phantom contains fluorescent nodules of known sizes and depths. QUEL-QAL aligns a reference to your image so it can measure each nodule and the surrounding background.
 
-![Lung phantom with fluorescent inclusions of different sizes and depths](images/Lung_phantom.png)
-
-## Quick start
+## Run `lung_phantom_example.py`
 After [setting up QUEL-QAL](Getting-Started), run the packaged lung phantom example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
@@ -22,6 +22,9 @@ The script loads the built-in test image, aligns the reference to it, and measur
 Set `IMAGE_PATH` in the script, then check that the colored regions in the final overlay line up with the phantom and its nodules. If the match is poor, adjust the starting alignment in the script before using the numbers. Set `SHOW_PROGRESS = False` to skip the live registration display.
 
 ## Generate a reference image
+
+### Run `create_lung_reference.py`
+
 Generate a reference image, mask, and inclusion metadata with the built-in phantom body and inclusion image pair.
 
 ```text

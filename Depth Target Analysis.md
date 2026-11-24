@@ -1,8 +1,12 @@
 # Depth Target Analysis
 
+<p align="center"><img src="images/product-rds.jpg" alt="QUEL Imaging standard ICG depth sensitivity target" width="360"></p>
+
+*[View the depth sensitivity target from QUEL Imaging](https://shop.quelimaging.com/products/icg-depth-sensitivity-target)*
+
 The Reference Depth Target (RDS) measures how fluorescence signal changes with depth through tissue-mimicking material. Start with the automatic example on a supplied image. Then try the picker or use your own acquisition. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
-## Quick start
+## Run `depth_automatic_example.py`
 
 After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
@@ -12,11 +16,17 @@ python qal/examples/depth_rds/depth_automatic_example.py
 
 The script loads `depth_sample_1()`, detects the wells, completes the 3×3 grid, and shows the ROI overlay and depth sensitivity curve. Close displayed figures when you are ready to continue. Open `qal/examples/depth_rds/depth_automatic_example_results/` for `roi.png`, `depth.png`, `stats.csv`, and `target.yaml`. With your own image path, look beside that image instead.
 
-![Automatic RDS example showing normalized intensity against depth in mm](images/v030-rds-automatic-curve.png)
+<table>
+<thead><tr><th>Fluorescence input</th><th>Sensitivity curve</th></tr></thead>
+<tbody><tr>
+<td align="center"><img src="images/v030-rds-analysis-input.png" alt="Fluorescence acquisition of the supplied ICG-equivalent depth target, sample 1" width="390"></td>
+<td align="center"><img src="images/v030-rds-automatic-curve.png" alt="Normalized fluorescence intensity versus depth in millimeters, with the contrast-to-noise threshold" width="390"></td>
+</tr></tbody>
+</table>
 
 *RDS sample 1, analyzed using its ICG-equivalent preset.* The dotted line marks where the fitted CNR falls below 3 when the crossing is present.
 
-## Interactive selection and SKU-based examples
+## Run `depth_gui_example.py` or `depth_sku_gui_example.py`
 
 Run the GUI example to place three well centers and inspect the inferred grid. Run the SKU example when you have an identifier from a target label.
 

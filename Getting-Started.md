@@ -38,7 +38,7 @@ With `.venv` active, run the following. Pip installs the current compatible rele
 python -m pip install quel-qal
 ```
 
-## 4. Try the concentration example
+## 4. Run `concentration_automatic_example.py`
 
 Stay in the [repository root](#run-scripts-from-the-repository-root), with `.venv` active.
 
