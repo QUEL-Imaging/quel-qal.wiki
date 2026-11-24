@@ -1,6 +1,6 @@
 # QUEL Imaging product suite
 
-Identify the target on its label or paperwork, then choose the analysis guide by family. The table describes the products and datasets documented for QUEL-QAL v0.3.0. [QUEL Imaging directions for use and current product information](https://shop.quelimaging.com/resources/)
+Identify the target on its label or paperwork, then choose the analysis guide by family. Choose the matching analysis guide to run a supplied example. [QUEL Imaging directions for use and current product information](https://shop.quelimaging.com/resources/)
 
 | Target or phantom | What it measures or provides | Analysis guide |
 | --- | --- | --- |

@@ -1,12 +1,10 @@
 # Python script examples
 
-A Python script is a `.py` file. [Install QUEL-QAL](Getting-Started#install-from-pypi), then use the same terminal with your `.venv` active.
+A Python script is a `.py` file. [Install QUEL-QAL](Getting-Started), then use the same terminal with your `.venv` active.
 
 ## Run your first image analysis
 
-If you downloaded the ZIP or cloned the repository, start from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with `.venv` active.
-
-To try just this example, use **Download raw file** on GitHub. Inside `quel-qal-work`, create the folders `qal/examples/concentration_rcs` and save `concentration_automatic_example.py` there. Run the command from `quel-qal-work`, where you can see the `qal` folder. [Concentration example script](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/concentration_rcs/concentration_automatic_example.py)
+Leave the sample settings as provided. With `.venv` active, run the following from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
 python qal/examples/concentration_rcs/concentration_automatic_example.py
@@ -38,11 +36,11 @@ With `.venv` active, run these commands from the [repository root](Getting-Start
 | `python qal/examples/uniformity_distortion_rud/distortion_full_fov_example.py` | Review the distortion map across the field of view. | [Distortion analysis](Uniformity-and-Distortion-Target-Analysis#distortion-analysis) |
 | `python qal/examples/uniformity_distortion_rud/distortion_sub_fov_example.py` | Review the distortion map for a subregion. | [Distortion analysis](Uniformity-and-Distortion-Target-Analysis#distortion-analysis) |
 | `python qal/examples/lung_phantom/lung_phantom_example.py` | Watch registration and review the inclusion metrics. | [Lung phantom analysis](Lung-Phantom-Analysis) |
-| `python qal/examples/lung_phantom/create_lung_reference.py` | Use the built-in image pair to generate a reference and inclusion mask. | [Creating a lung reference](Lung-Phantom-Analysis#creating-lung-reference-image) |
+| `python qal/examples/lung_phantom/create_lung_reference.py` | Use the built-in image pair to generate a reference and inclusion mask. | [Creating a lung reference](Lung-Phantom-Analysis#generate-a-reference-image) |
 
 ## Use your own images and save the results
 
-1. Open the example's `.py` file in a text editor. For example, the depth picker is `qal/examples/depth_rds/depth_gui_example.py` in the extracted archive or checkout.
+1. Open the example's `.py` file in a text editor or an IDE. For example, the depth picker is `qal/examples/depth_rds/depth_gui_example.py` in the extracted archive or checkout.
 2. Find `IMAGE_PATH`, or `image_dir` inside `main()` in the RUD scripts. Put the full path in quotes, such as `"/Users/me/Documents/target.tiff"` or `"C:/Users/me/Documents/target.tiff"`. Leave one active assignment per setting. Lines that start with `#` are comments.
 3. For RCS or RDS, check the product tag or SKU so the script attaches the correct well labels. For RET, use a matching dark frame or set `DARK_FRAME_PATH = None` for raw light-frame measurements.
 4. Save the file and rerun the command. With `SAVE_RESULTS = True`, most examples create a `<name>_results` folder beside the script for built-in samples or beside the input file for an image path. Where available, `SAVE_SOURCE_IMAGES = True` copies the original built-in samples. The RUD scripts have their own output settings described in their sections.

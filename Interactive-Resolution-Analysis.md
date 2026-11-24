@@ -1,37 +1,44 @@
 # Interactive resolution analysis (RRT)
 
-The RRT picker places line profiles on a USAF 1951 chart. Use it to check where each line crosses the bars before measuring contrast. For the contrast method and saved outputs, see [Resolution target analysis](Resolution-Target-Analysis).
+The resolution picker draws lines across the horizontal bars on a USAF 1951 chart. You can see the intensity profiles update while you place the lines. [Resolution target analysis](Resolution-Target-Analysis)
 
-## Place registration markers
+## Quick start
 
-1. Run `python qal/examples/resolution_rrt/resolution_gui_example.py` from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with the environment active. The default `AUTO_CROP = True` straightens the chart for selection.
-2. Place the first marker at the **top-left corner of the top bar of Group 0, Element 2**. Place the second at the **bottom-right corner of the bottom bar of Group 0, Element 1**. Use the chart diagram in the window for orientation.
-3. Drag each marker until it sits on its intended corner. The three lines, the sampled intensity profiles, and the contrast estimates update together.
-4. Press **Enter** when both markers are in place. Closing a finished selection also confirms it. Closing before all points are placed discards it.
+With `.venv` active, run the example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
-![RRT built-in sample with registration corners, projected lines, and live profiles](images/v030-rrt-registration.png)
+```text
+python qal/examples/resolution_rrt/resolution_gui_example.py
+```
 
-*The v0.3.0 picker on the cropped built-in RRT acquisition after scripted clicks. The profile plots sample the corresponding original-image pixels.*
+1. Keep `AUTO_CROP = True` and `MODE = "manual_live_preview"` for the built-in sample. The script opens an aligned view of the chart.
+2. Follow the diagram in the picker. Click the **top-left corner of the top horizontal bar in Group 0, Element 2**. Then click the **bottom-right corner of the bottom horizontal bar in Group 0, Element 1**.
+3. Drag either marker to align the three vertical lines so they cross the intended bars. The profiles and contrast estimates update while you drag.
+4. Press **Enter** to confirm. If the chart cannot be aligned, set `AUTO_CROP = False` and use the mode for drawing your own lines.
 
-[See the earlier drag demonstration on the USAF template](images/resolution_rrt.gif).
+## Choose a resolution mode
 
-## Choose a mode
+| Mode | What you do | When to use it |
+| --- | --- | --- |
+| `manual_live_preview` | Place the two corners above and drag to fine-tune them. | The chart is upright and has little distortion, either in the acquisition or after auto-crop. |
+| `automatic_refinement` | Click near those same two corners and check where the markers snap. | Corners are clear, and the chart is upright with little distortion, either in the acquisition or after auto-crop. |
+| `manual_line_profiles` | Place a start and end point for each line. Draw across the bars you want to measure. | The image is blurry, crooked, or too dark for auto-crop. Set `AUTO_CROP = False` if the chart could not be aligned. |
+| `manual_coordinates` | Set `REGISTRATION_POINTS` or `LINE_COORDINATES` to reuse a known selection. | The chart is held in a jig or otherwise stays at a known position across images. This mode skips the picker. |
 
-| Mode | Interaction |
-| --- | --- |
-| `manual_live_preview` | Place two exact registration markers and adjust them while watching the profiles. |
-| `automatic_refinement` | Click near the two corners. The markers snap to nearby Harris corners and the three standard lines follow. |
-| `manual_line_profiles` | Click a start and end point for each line, or drag to set a pair. Choose 1–6 lines with `LINE_COUNT`. Line 1 is Group 0, line 2 is Group 1, and so on. |
-| `manual_coordinates` | Set either `REGISTRATION_POINTS` or `LINE_COORDINATES` to reuse a selection and skip the GUI. |
+![Four RRT modes showing exact and snapped registration corners, manual profile endpoints, and reused coordinates](images/v030-rrt-mode-comparison.png)
 
-In manual-line mode, Shift+drag constrains the line to a horizontal or vertical direction. Drag an endpoint to adjust it. Right-click near a marker to clear it or use **Delete/Backspace** to remove the last point. Toggle off the toolbar's zoom or pan before placing points.
+*The upper panels compare two clicks placed directly and two clicks snapped to nearby corners. The lower-left panel uses a tilted copy of the sample to show manually drawn endpoints with auto-crop off. The lower-right panel reuses fixed coordinates on the upright chart.*
 
-![Three manually drawn profiles with endpoints and live measurements](images/v030-rrt-manual-lines.png)
+## Controls and coordinate details
 
-![RRT automatic refinement mode with markers on the two chart corners](images/v030-rrt-refinement.png)
+- The registration modes draw **vertical** lines. They rely on the horizontal bars being level in the displayed image. When `AUTO_CROP = False`, they use the original image as it is. If auto-crop fails, the example stops and asks you to change that setting. Use manual lines across tilted bars when working on a rotated image.
+- In `manual_line_profiles`, set `LINE_COUNT` from 1 to 6. Line 1 measures Group 0, line 2 measures Group 1, and so on. Click two endpoints or press and drag to draw a pair. Shift+drag constrains the line horizontally or vertically. Right-click a point to clear it. **Delete/Backspace** removes the last point.
+- With saving enabled, `selection.yaml` stores the coordinates shown in the picker. With `AUTO_CROP = True`, the script maps those lines onto the original image to measure the actual pixels and draw `roi.png`. Keep the same crop setting when reusing coordinates. With `AUTO_CROP = False`, use original-image coordinates. Use saved line endpoints when repeated images require the same angled lines. [Jupyter notebook examples](Jupyter-Notebook-Examples)
 
-<!-- Figure placeholder: close-up of before-and-after corner snapping on a rotated acquisition. -->
+<details>
+<summary>Show full picker views with intensity profiles</summary>
 
-## Reuse coordinates and verify the frame
+- [Live preview](images/v030-rrt-registration.png)
+- [Automatic refinement](images/v030-rrt-refinement.png)
+- [Manually drawn lines](images/v030-rrt-manual-lines.png)
 
-With saving enabled, the script writes `selection.yaml`. Coordinates in that file refer to the image displayed in the picker. With `AUTO_CROP = True`, the script maps the selected lines back to the original image before analysis and draws the exported `roi.png` there. Reuse selection coordinates with the same crop and image geometry. If you set `AUTO_CROP = False`, use coordinates in the original image instead. For the notebook controls, see [Jupyter notebooks](Jupyter-Notebook-Examples).
+</details>

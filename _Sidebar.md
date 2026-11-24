@@ -1,4 +1,4 @@
-**QUEL-QAL v0.3.0**
+**QUEL-QAL**
 
 - [Home](Home)
 - [Getting started](Getting-Started)

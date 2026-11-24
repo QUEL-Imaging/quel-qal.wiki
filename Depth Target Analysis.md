@@ -1,14 +1,8 @@
-This document details analysis methods for QUEL Imaging's reference depth sensitivity (RDS) target using the qal library. At a high level, the document is structured into four sections: a brief description of the target, followed by a "quick start" section showing basic use of the code, then a more detailed overview of how the code works, and finally, some examples.
+# Depth Target Analysis
 
-<br/>
+The Reference Depth Target (RDS) measures how fluorescence signal changes with depth through tissue-mimicking material. Start with the automatic example on a supplied image. Then try the picker or use your own acquisition. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
-# Target Description
-
-The RDS target consists of nine wells of fluorescent material buried beneath varying thicknesses of non-fluorescent tissue-mimicking material, all embedded within a non-fluorescent and light-absorbing mold. It enables probing the fluorescence depth sensitivity of an imaging system. See the use guide (available here: https://shop.quelimaging.com/resources/) for more information on the target, including imaging recommendations.
-
-<br/>
-
-# Quick Start
+## Quick start
 
 After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
@@ -37,11 +31,16 @@ Keep the built-in sample and its matching preset the first time through. For you
 
 *The dashed circles show the selected well boundaries, and the solid circles mark the areas used for the measurements.*
 
-<!-- Figure placeholder: the finished RDS picker after selecting a background Control for a partial target. -->
+Compare all three placement modes in the [interactive well grid guide](Interactive-Well-Grids#choose-a-selection-mode).
 
-Start with the matching entry in [Jupyter notebooks](Jupyter-Notebook-Examples) to run the example a cell at a time. For programmatic use, load the image with `qal.util.load_grayscale_image()` and obtain the labels with `qal.data.get_depth_target_preset()`. The method and additional examples follow.
+For a cell-by-cell walkthrough, choose the matching example in [Jupyter notebooks](Jupyter-Notebook-Examples).
 
-# Methodology
+## Technical reference
+
+<details>
+<summary>How detection, measurements, and plots work</summary>
+
+### Methodology
 
 Analyzing an image of the RDS target involves a three-step process of:
 
@@ -357,7 +356,12 @@ A figure like the following will be produced:
 </p>
 <br/>
 
-# Examples
+</details>
+
+<details>
+<summary>More depth examples and Python code</summary>
+
+### Examples
 
 ## Normalized depth sensitivity curve
 
@@ -496,3 +500,5 @@ Additionally, the following will be printed to the screen:
 ```
 CNR is above 3 for all data.
 ```
+
+</details>

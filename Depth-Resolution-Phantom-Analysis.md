@@ -47,4 +47,8 @@ Open `qal/examples/depth_resolution_dr/depth_resolution_example.py` and leave on
 
 ## Use your own phantom image
 
-Set `IMAGE_PATH` to your file and confirm the phantom dimensions and descent interval before interpreting the plots. In the custom-dimensions example, `ROTATE_IMAGE_90` switches the image axes for a vertical channel. `DepthAnalyzer.get_profiles()` uses `channel_distance_from_top` to choose the channel row in the horizontal crop. This is a fraction from 0 at the top to 1 at the bottom, with 0.5 selecting the center. When analyzing a dim control and its matching reference, use the same crop geometry and explicitly set `flip_horizontal` in both calls so depth increases in the same direction. [Repository sample settings](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/depth_resolution_examples.md)
+Set `IMAGE_PATH` to your file. Confirm the phantom dimensions and check that the four borders enclose the channel before interpreting the plots.
+
+## Advanced channel settings
+
+In the custom-dimensions example, `ROTATE_IMAGE_90` switches the image axes for a vertical channel. `DepthAnalyzer.get_profiles()` uses `channel_distance_from_top` to choose the channel row in the horizontal crop. This is a fraction from 0 at the top to 1 at the bottom, with 0.5 selecting the center. When analyzing a dim control and its matching reference, use the same crop geometry and explicitly set `flip_horizontal` in both calls so depth increases in the same direction. [Repository sample settings](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/depth_resolution_examples.md)

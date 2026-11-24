@@ -1,30 +1,47 @@
-This document details analysis methods for QUEL Imaging's lung phantom using the qal library. At a high level, the document is structured into four parts: a brief description of the phantom, a "quick start" guide, followed by a more detailed description of the analysis method, and finally, some examples.
+# Lung Phantom Analysis
 
-<br/>
+The 3D-printed lung phantom contains fluorescent nodules of known sizes and depths. QUEL-QAL aligns a reference to your image so it can measure each nodule and the surrounding background.
 
-# Phantom Description
-The lung phantom is a 3D-printed lung resection, pictured below. It consists of two groups of parts: the body and the nodules. The bottom part of the body has cutouts into which the nodules (fluorescent inserts) are placed. The top part of the body encloses the fluorescent inserts such that the surface of each insert is a specified distance beneath the top surface of the phantom - the diameters and depths of the inserts are indicated in the image below. The body of the phantom has lung optical properties and can also contain some background fluorescence. A fluorescence image of the phantom can be analyzed for metrics such as tumor signal-to-background ratio.
-<p align="center">
-<img src="./images/Lung_phantom.png" width="400"/>
-</p>
-<br/>
+![Lung phantom with fluorescent inclusions of different sizes and depths](images/Lung_phantom.png)
 
-# Quick Start
+## Quick start
 After [setting up QUEL-QAL](Getting-Started), run the packaged lung phantom example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
 python qal/examples/lung_phantom/lung_phantom_example.py
 ```
 
-The script loads the built-in test image, shows registration progress, and measures the inclusions. Inspect the final overlay to verify that the inclusion and background regions align. With saving enabled, `Phantom_summary_metrics.xlsx` and `Phantom_metrics.xlsx` appear in `qal/examples/lung_phantom/lung_phantom_example_results/`. For your own `IMAGE_PATH`, look beside the input file. You can set `SHOW_PROGRESS = False` to skip the live registration display.
-
-![Lung phantom optimization display with reference, warped image, and joint histogram](images/v030-lung-progress.png)
-
-*Registration progress figure from the v0.3.0 built-in test image.*
+The script loads the built-in test image, aligns the reference to it, and measures each inclusion. Inspect the final overlay to verify that the inclusion and background regions align. With saving enabled, `Phantom_summary_metrics.xlsx` and `Phantom_metrics.xlsx` appear in `qal/examples/lung_phantom/lung_phantom_example_results/`. For your own `IMAGE_PATH`, look beside the input file.
 
 ![Registered inclusion and background masks overlaid on the test image](images/v030-lung-overlay.png)
 
 *Final registration overlay on the v0.3.0 test image.*
+
+## Use your own image
+
+Set `IMAGE_PATH` in the script, then check that the colored regions in the final overlay line up with the phantom and its nodules. If the match is poor, adjust the starting alignment in the script before using the numbers. Set `SHOW_PROGRESS = False` to skip the live registration display.
+
+## Generate a reference image
+Generate a reference image, mask, and inclusion metadata with the built-in phantom body and inclusion image pair.
+
+```text
+python qal/examples/lung_phantom/create_lung_reference.py
+```
+
+The source images are in `qal/data/lung_phantom/lung_reference_source/`. The example saves `Lung_reference_image.tiff`, `Lung_reference_mask.png`, and `Inclusions_info.pkl` in `qal/examples/lung_phantom/create_lung_reference_results/` when `SAVE_RESULTS = True`. For your own pair, set `IMAGE_PATH` and `INCLUSIONS_IMAGE_PATH`.
+
+![Reference mask generated for the built-in lung phantom](images/v030-lung-reference-mask.png)
+
+v0.3.0 also includes [lung digital-twin data](https://github.com/QUEL-Imaging/quel-qal/tree/v0.3.0/qal/data/lung_phantom), including geometry, masks, and images for the all-inclusion and 10 mm cylinder models. The image analysis above uses the lung test image and the reference mask.
+
+## Technical reference
+
+<details>
+<summary>Registration progress, measurements, and Python examples</summary>
+
+![Lung phantom optimization display with reference, warped image, and joint histogram](images/v030-lung-progress.png)
+
+*Registration progress figure from the v0.3.0 built-in test image.*
 
 For custom registration, the following Python excerpt uses the analyzer's default starting parameters. To reproduce the bundled script's result, use the script's initial scale, rotation, and translation values.
 ```python
@@ -350,17 +367,6 @@ Process finished with exit code 0
 <br/>
 
 ## Updating reference image
-Generate a reference image, mask, and inclusion metadata with the built-in phantom body and inclusion image pair.
-
-```text
-python qal/examples/lung_phantom/create_lung_reference.py
-```
-
-The source images are in `qal/data/lung_phantom/lung_reference_source/`. The example saves `Lung_reference_image.tiff`, `Lung_reference_mask.png`, and `Inclusions_info.pkl` in `qal/examples/lung_phantom/create_lung_reference_results/` when `SAVE_RESULTS = True`. For your own pair, set `IMAGE_PATH` and `INCLUSIONS_IMAGE_PATH`.
-
-![Reference mask generated for the built-in lung phantom](images/v030-lung-reference-mask.png)
-
-v0.3.0 also includes [lung digital-twin data](https://github.com/QUEL-Imaging/quel-qal/tree/v0.3.0/qal/data/lung_phantom), including geometry, masks, and images for the all-inclusion and 10 mm cylinder models. The image analysis above uses the lung test image and the reference mask.
 
 The following Python excerpt shows how to select the inputs and set an output directory.
 ```python
@@ -392,3 +398,5 @@ Additionally, the new reference image and mask are displayed:
 <p align="center">
 <img src="./images/Lung_reference.png" width="800"/>
 </p>
+
+</details>

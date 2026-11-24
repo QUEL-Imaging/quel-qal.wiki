@@ -1,24 +1,30 @@
-This document details analysis methods for QUEL Imaging's reference uniformity and distortion (RUD) target using the qal library. At a high level, the document is structured into three parts: a brief description of the target, followed by analysis for fluorescence uniformity with examples, and finally, analysis for local geometric distortion with examples.
+# Uniformity and Distortion Target Analysis
 
-<br/>
+The RUD target is a square grid of fluorescent wells. Use it to see whether brightness changes across an image and whether the imaging system shifts the positions of the wells. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
-# Target Description
-The RUD target consists of a grid of fluorescent wells on a square background of non-fluorescent material. It allows characterization of an imaging system's fluorescence uniformity and local geometric distortion. See the use guide (available here: https://shop.quelimaging.com/resources/) for more information on the target, including imaging recommendations.
+With `.venv` active, choose an example and run it from the [repository root](Getting-Started#run-scripts-from-the-repository-root). The examples use the supplied image folders.
 
-<br/>
+## Uniformity analysis
 
-## Run the v0.3.0 examples
-
-After [setting up QUEL-QAL](Getting-Started), run a command from the [repository root](Getting-Started#run-scripts-from-the-repository-root). The uniformity scripts use built-in well images from a relatively flat or a non-uniform system. The distortion scripts compare the full field of view and a subregion.
+Start by measuring how even the fluorescence signal is across a field of view.
 
 ```text
 python qal/examples/uniformity_distortion_rud/uniformity_good_system_example.py
-python qal/examples/uniformity_distortion_rud/uniformity_poor_system_example.py
-python qal/examples/uniformity_distortion_rud/distortion_full_fov_example.py
-python qal/examples/uniformity_distortion_rud/distortion_sub_fov_example.py
 ```
 
-For your own acquisitions, set the script's local `image_dir` to the folder containing the target images. Use images with matching dimensions. The shipped distortion scripts display figures with `save=False`. The distortion notebook lets you inspect detections and writes plots and CSVs when `SAVE_RESULTS = True`. [Jupyter notebook examples](Jupyter-Notebook-Examples)
+Use the intensity map and line profiles to look for bright or dim regions. The example displays the figures by default. To see a less uniform sample, run `python qal/examples/uniformity_distortion_rud/uniformity_poor_system_example.py`.
+
+![Example uniformity map for a relatively flat imaging system](images/Fluorescence_uniformity_example_1.png)
+
+## Distortion analysis
+
+Start with a full-field distortion map. Review the plot to see where the positions of the wells deviate from the fitted grid.
+
+```text
+python qal/examples/uniformity_distortion_rud/distortion_full_fov_example.py
+```
+
+For a smaller field, run `python qal/examples/uniformity_distortion_rud/distortion_sub_fov_example.py`. The scripts show the distortion figures with `save=False`. The [distortion notebook](Jupyter-Notebook-Examples#choose-a-notebook) can save the detections, maps, and CSVs.
 
 ![First RUD image with the notebook's detected wells marked in green](images/v030-rud-notebook-wells.png)
 
@@ -26,9 +32,15 @@ For your own acquisitions, set the script's local `image_dir` to the folder cont
 
 *The detection check and distortion map use the notebook's default built-in image folder.*
 
-<!-- Figure placeholder: side-by-side comparison of the saved distortion map and image-height plot for the subregion run. -->
+## Use your own images
 
-# Uniformity Analysis
+In the script, set `image_dir` to a folder containing the target images to analyze. Keep images of the same dimensions together. Review the well detections before interpreting intensity or distortion maps.
+
+## Technical reference
+
+<details>
+<summary>Uniformity methods and more Python examples</summary>
+
 ## Quick Start
 The following block of code can be used to obtain fluorescence uniformity profiles from well-taken images (see the RUD use guide) on a reasonably-uniform imaging system. The outputs will be stored a subfolder called "Surface Representation" created within the input data folder. The input folder must contain images of the same size. Continue reading this document for an understanding of the process and how to adapt it. If working in an iPython notebook, see note at the bottom of [Step 3 - Visualization](#step-3---visualization) before running this block of code.
 ```python
@@ -621,7 +633,11 @@ Remember, "You too can paint almighty pictures."
 
 <br/>
 
-# Distortion Analysis
+</details>
+
+<details>
+<summary>Distortion methods and more Python examples</summary>
+
 ## Quick Start
 The following block of code can be used to obtain geometric distortion assessment from well-taken images (see the RUD use guide) spanning the field of view of the imaging system. The outputs will be stored a subfolder called "Distortion Figures" created within the input data folder. The input folder must contain images of the same size. Continue reading this document for an understanding of the process and how to adapt it.
 ```python
@@ -916,3 +932,5 @@ This produces the following figures in which distortion is only evaluated up to 
 <p align="center">
 <img src="./images/Distortion_map_example_3.png" width="700"/>
 </p>
+
+</details>

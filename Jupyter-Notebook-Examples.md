@@ -4,29 +4,14 @@ A Jupyter notebook is an `.ipynb` file with instructions, runnable code cells, a
 
 ## Install JupyterLab in the QUEL-QAL environment
 
-[Install QUEL-QAL](Getting-Started#install-from-pypi). On GitHub, use **Download raw file** above the notebook to save `target_preset_lookup_example.ipynb` in `quel-qal-work`. Start JupyterLab from that folder. [Target preset lookup notebook](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/target_preset_lookup_example.ipynb)
-
-With your `.venv` active, install JupyterLab and its Python kernel.
+Complete [Getting Started](Getting-Started). With `.venv` active and your terminal in the [repository root](Getting-Started#run-scripts-from-the-repository-root), install and launch JupyterLab.
 
 ```text
 python -m pip install jupyterlab ipykernel
-```
-
-If you [extracted the main-branch ZIP](Getting-Started#get-the-example-files), run `cd quel-qal-main` from `quel-qal-work` before launching JupyterLab. For a clone, launch from the cloned `quel-qal` folder.
-
-```text
 python -m jupyter lab
 ```
 
-Keep the terminal open. If a browser tab does not open automatically, open the local URL printed in the terminal. In the JupyterLab file browser, double-click the notebook you saved. For the ZIP or a clone, open `qal/examples/jupyter-notebook` first. Choose **Python 3 (ipykernel)** when prompted. A kernel is the Python process that runs your cells.
-
-If you use an existing JupyterLab installation, you can register this environment from the activated QUEL-QAL terminal and select **Python (QUEL-QAL v0.3.0)** in the notebook.
-
-```text
-python -m ipykernel install --user --name quel-qal-v030 --display-name "Python (QUEL-QAL v0.3.0)"
-```
-
-To verify the kernel if imports fail, enter `import sys; print(sys.executable)` in a notebook cell. The path should point inside the `.venv` you created in [Getting started](Getting-Started).
+Keep the terminal open. If your browser does not open automatically, open the local URL printed in the terminal. In the JupyterLab file browser, open `qal/examples/jupyter-notebook` and double-click an example. If you are prompted to choose a kernel, select **Python 3 (ipykernel)**. The kernel is the Python process that runs the notebook.
 
 ## Run the notebook one step at a time
 
@@ -37,22 +22,6 @@ To verify the kernel if imports fail, enter `import sys; print(sys.executable)` 
 5. If you change the image or mode, restart the kernel and rerun the cells from the top. Close JupyterLab with **Ctrl+C** in the terminal when finished.
 
 <!-- Figure placeholder: native picker beside the notebook's selection and next analysis cells. -->
-
-## If a picker opens inside the notebook
-
-RRT can return a widget session when a native window is unavailable and the JupyterLab Matplotlib widget is active. Place both markers, click **Confirm** in the widget, then run **Measure contrast**. The released RCS and RDS notebooks expect a finished table from their native picker. If either uses an inline widget instead, click **Confirm** and run the following in a new code cell immediately before the analysis step.
-
-```python
-from qal import complete_concentration_grid
-
-wells = complete_concentration_grid(
-    image, wells.result, well_ids=well_ids, mode=MODE,
-)
-```
-
-Run that cell once after confirming the widget. To start a new selection, rerun the picker cell. If the RET notebook cannot open a window, run its [automatic or fixed-coordinate script](Radiometric-Emitter-Target-Analysis#choose-how-to-locate-the-emitter). On Windows and Linux, the native notebook helper can use Tk. Check `python -m tkinter` from your active environment if Tk support is missing.
-
-<!-- Figure placeholder: JupyterLab resolution widget with Confirm and the Measure contrast heading visible. -->
 
 ## Choose a notebook
 
@@ -70,3 +39,30 @@ Run that cell once after confirming the widget. To start a new selection, rerun 
 | [Uniformity and distortion (RUD)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/uniformity_distortion_rud_gui_example.ipynb) | Detect wells in an image folder, inspect the detection overlay, and plot distortion. |
 
 The [Python script index](Python-Script-Examples) covers the other examples, including the depth-resolution and lung phantoms. [JupyterLab installation reference](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html)
+
+## If a picker opens inside the notebook
+
+RRT can return a widget session when a native window is unavailable and the JupyterLab Matplotlib widget is active. Place both markers, click **Confirm** in the widget, then run **Measure contrast**. The released RCS and RDS notebooks expect a finished table from their native picker. If either uses an inline widget instead, click **Confirm** and run the following in a new code cell immediately before the analysis step.
+
+```python
+from qal import complete_concentration_grid
+
+wells = complete_concentration_grid(
+    image, wells.result, well_ids=well_ids, mode=MODE,
+)
+```
+
+Run that cell once after confirming the widget. To start a new selection, rerun the picker cell. If the RET notebook cannot open a window, run its [automatic or fixed-coordinate script](Radiometric-Emitter-Target-Analysis#choose-how-to-locate-the-emitter). On Windows and Linux, the native notebook helper can use Tk. Check `python -m tkinter` from your active environment if Tk support is missing.
+
+<!-- Figure placeholder: JupyterLab resolution widget with Confirm and the Measure contrast heading visible. -->
+
+## Connect an existing JupyterLab installation
+
+If you launch JupyterLab from another environment, run both commands in the activated QUEL-QAL `.venv` and select **Python (QUEL-QAL)** in the notebook.
+
+```text
+python -m pip install ipykernel
+python -m ipykernel install --user --name quel-qal --display-name "Python (QUEL-QAL)"
+```
+
+If imports fail, run `import sys; print(sys.executable)` in a notebook cell to see which Python the kernel is using. The path should point inside the repository's `.venv`.

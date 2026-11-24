@@ -14,6 +14,21 @@ python qal/examples/resolution_rrt/resolution_gui_example.py
 
 Leave `res_sample_1()` and `AUTO_CROP = True` for the first run. The crop helps you place the two registration points. The analysis samples the original image. Use [Interactive resolution analysis](Interactive-Resolution-Analysis) for the exact corners, manual line placement, and saved selections. To work in a browser, use the RRT entry in [Jupyter notebooks](Jupyter-Notebook-Examples).
 
+## Review your results
+
+Check that each line crosses the intended bars and the labeled peaks and troughs follow the signal. Compare the contrast values with the dashed threshold line. With `SAVE_RESULTS = True`, the sample run writes `selection.yaml`, `roi.png`, `line_profiles.png`, `percentage_contrast.png`, and `percentage_contrast.csv` in `qal/examples/resolution_rrt/resolution_gui_example_results/`. With your own file path, the results folder is beside the input image.
+
+![Measured line profiles and peak and trough markers for the built-in RRT sample](images/v030-rrt-profiles.png)
+
+![Percentage contrast versus spatial frequency with the 26 percent threshold](images/v030-rrt-contrast.png)
+
+*These plots were exported by the v0.3.0 example after scripted registration on the built-in RRT acquisition.* [Original-image ROI overlay](images/v030-rrt-roi.png)
+
+## Technical reference
+
+<details>
+<summary>How the chart is aligned and contrast is calculated</summary>
+
 ## Methodology
 
 ### Step 1 - Select lines across the chart
@@ -30,14 +45,6 @@ $$
 
 The result table gives the group, element, spatial frequency in line pairs per millimeter, line width in micrometers, and percentage contrast. The example uses a 26% threshold to report the smallest feature that meets its criterion. Change `RESOLUTION_THRESHOLD` if your protocol calls for a different percentage.
 
-### Step 3 - Review and save the result
-
-Check that each line crosses the intended bars and the labeled peaks and troughs follow the signal. Compare the contrast values with the dashed threshold line. With `SAVE_RESULTS = True`, the sample run writes `selection.yaml`, `roi.png`, `line_profiles.png`, `percentage_contrast.png`, and `percentage_contrast.csv` in `qal/examples/resolution_rrt/resolution_gui_example_results/`. With your own file path, the results folder is beside the input image.
-
-![Measured line profiles and peak and trough markers for the built-in RRT sample](images/v030-rrt-profiles.png)
-
-![Percentage contrast versus spatial frequency with the 26 percent threshold](images/v030-rrt-contrast.png)
-
-*These plots were exported by the v0.3.0 example after scripted registration on the built-in RRT acquisition.* [Original-image ROI overlay](images/v030-rrt-roi.png)
-
 For the detector parameters and Python API, see the [v0.3.0 RRT method reference](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/resolution_rrt_README.md).
+
+</details>

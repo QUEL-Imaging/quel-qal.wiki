@@ -31,15 +31,20 @@ python qal/examples/radiometric_emitter_ret/ret_gui_example.py
 | `manual_coordinates` | Set `MANUAL_ROI_DIAMETER` to the full selected diameter in pixels. Click its exact center or set `COORDINATES` to one `(x, y)` pair to bypass the picker. |
 | `automatic_detection` | Leave `COORDINATES = None`. The example detects circular candidates and uses the brightest well. Inspect the saved overlay to verify which feature it selected. |
 
-Use the saved center only for images with matching pixel geometry. The script prints a reusable coordinate assignment after analysis. In manual mode, you can double-click a background area to print its statistics separately. Only a dark frame provides the dark baseline used for the RET result.
+The script prints `COORDINATES` after analysis. Reuse it when the emitter is held in a jig or stays at the same pixel position across light frames. Use the same image orientation and dimensions. In manual mode, you can double-click a background area to print its statistics separately. Only a dark frame provides the dark baseline used for the RET result.
 
-## Measure a light/dark pair
+## Use your own images
 
-Use your light acquisition as `IMAGE_PATH` and its matched dark acquisition as `DARK_FRAME_PATH`. Match the camera settings and image dimensions, including exposure, gain, crop, and binning. The analysis applies the same pixel center and measurement diameter to both frames.
+Set `IMAGE_PATH` to the light acquisition and `DARK_FRAME_PATH` to its matching dark acquisition. Use the same exposure, gain, crop, binning, and image dimensions for both. Set `DARK_FRAME_PATH = None` if you only need the raw light-frame measurements. The same center and measurement diameter are used in both frames.
+
+<details>
+<summary>How the measurements are calculated</summary>
 
 - `REGION_OF_WELL_TO_ANALYZE = 0.5` measures the central half of the selected diameter.
 - Baselined mean is the light ROI mean minus the dark ROI mean. The result can be negative.
 - CNR is the baselined mean divided by the dark ROI population standard deviation. The default pass threshold is `CNR_THRESHOLD = 3.0`. When dark noise is zero, CNR is undefined and the threshold check fails.
+
+</details>
 
 ![Measured light-frame ROI with the selected boundary and the smaller area used for statistics](images/v030-ret-roi.png)
 

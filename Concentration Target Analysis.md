@@ -1,13 +1,8 @@
-This document details analysis methods for QUEL Imaging's reference concentration sensitivity (RCS) target using the qal library. At a high level, the document is structured into four sections: a brief description of the target, followed by a "quick start" section showing basic use of the code, then a more detailed overview of how the code works, and finally, some examples.
+# Concentration Target Analysis
 
-<br/>
+The Reference Concentration Target (RCS) measures how fluorescence signal changes across a concentration series. Start with the automatic example on a supplied image. Then try the picker or use your own acquisition. [QUEL Imaging target use guides](https://shop.quelimaging.com/resources/)
 
-# Target Description
-The RCS target consists of nine wells with varying concentrations of fluorescent material embedded within a block of non-fluorescent and absorbing background material. It can be thought of as a dilution series to probe an imaging device's fluorescence sensitivity. See the use guide (available here: https://shop.quelimaging.com/resources/) for more information on the target, including imaging recommendations.
-
-<br/>
-
-# Quick Start
+## Quick start
 After [setting up QUEL-QAL](Getting-Started), run the released automatic example from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
@@ -18,7 +13,7 @@ The script loads `cn_sample_1()`, detects the wells, completes the 3×3 grid, an
 
 ![Automatic RCS example showing normalized intensity against concentration in nM](images/v030-rcs-automatic-curve.png)
 
-*RCS sample 1, analyzed using its ICG-equivalent preset.* The concentration trendline uses the CNR cutoff by default. Set `use_cnr=False` in `WellPlotter.plot()` to fit all non-Control wells instead.
+*RCS sample 1, analyzed using its ICG-equivalent preset.* The fitted curve uses the default contrast-to-noise ratio (CNR) cutoff.
 
 ## Interactive selection and SKU-based examples
 
@@ -35,11 +30,16 @@ Keep the built-in sample and its matching preset the first time through. For you
 
 *The dashed circles show the selected well boundaries, and the solid circles mark the areas used for the measurements.*
 
-<!-- Figure placeholder: the finished RCS picker after selecting a background Control for a partial target. -->
+Compare all three placement modes in the [interactive well grid guide](Interactive-Well-Grids#choose-a-selection-mode).
 
-Start with the matching entry in [Jupyter notebooks](Jupyter-Notebook-Examples) to run the example a cell at a time. For programmatic use, load the image with `qal.util.load_grayscale_image()` and obtain the labels with `qal.data.get_concentration_target_preset()`. The method and additional examples follow.
+For a cell-by-cell walkthrough, choose the matching example in [Jupyter notebooks](Jupyter-Notebook-Examples).
 
-# Methodology
+## Technical reference
+
+<details>
+<summary>How detection, measurements, and plots work</summary>
+
+### Methodology
 Analyzing an image of the RCS target involves a three-step process of:
 * Identifying, localizing, and quantifying average intensities of fluorescent wells
 * Data processing - Baselining, intensity normalization and contrast-to-noise calculation
@@ -325,7 +325,15 @@ A figure like the following will be produced:
 </p>
 <br/>
 
-# Examples
+
+To fit all non-Control wells in Python, pass `use_cnr=False` to `WellPlotter.plot()`.
+
+</details>
+
+<details>
+<summary>More concentration examples and Python code</summary>
+
+### Examples
 
 ## Normalized concentration sensitivity curve
 This example processes an image of the RCS target to produce a plot of the normalized mean well intensity versus fluorophore concentration. The image used is downloaded from the repository and is located at: **qal/data/concentration_targets/cn_sample_1.tiff**. First, the necessary modules are imported:
@@ -459,3 +467,5 @@ Close this figure and then the concentration sensitivity plot with error bars wi
 <p align="center">
 <img src="./images/RCS_example_3.png" width="400"/>
 </p>
+
+</details>

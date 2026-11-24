@@ -1,23 +1,18 @@
-# Getting started with QUEL-QAL v0.3.0
+# Getting started with QUEL-QAL
 
-Install QUEL-QAL from the Python Package Index (PyPI), then try a target lookup. When you're ready to analyze an image, download the example scripts or notebooks and run them in the same Python environment.
+Download the QUEL-QAL repository for the example files. Install the library from PyPI into a virtual environment inside that folder. Start with a supplied image, then change the example settings for your own acquisition.
 
-## Install from PyPI
+## 1. Get the example files
 
-### 1. Install Python 3.14
+Install Python 3.14 for this walkthrough. On Linux, install the matching virtual environment package if your distribution provides it separately. [Python downloads](https://www.python.org/downloads/)
 
-Use Python 3.14 for this walkthrough. The release was tested with Python 3.12–3.14. On Linux, install your distribution's Python 3.14 packages, including its virtual environment package if it is provided separately. [Python downloads](https://www.python.org/downloads/)
+Download the ZIP for the repository's `main` branch and extract it. The extracted folder is named `quel-qal-main`. This is the **repository root**, the folder that contains `qal` and `requirements.txt`. The ZIP includes original sample images and can be large. [Download QUEL-QAL](https://github.com/QUEL-Imaging/quel-qal/archive/refs/heads/main.zip)
 
-### 2. Create and activate a virtual environment
+Open a terminal in `quel-qal-main`. If your terminal is in the folder that contains it, run `cd quel-qal-main`. For a Git clone, use the cloned folder.
 
-Open **Terminal** on macOS or Linux, or **PowerShell** or **Command Prompt** on Windows. Create a folder to keep the environment and example files together, then enter it.
+## 2. Create and activate a virtual environment
 
-```text
-mkdir quel-qal-work
-cd quel-qal-work
-```
-
-A virtual environment is a folder that holds the Python packages for this project. Use the commands for your terminal to create and activate the `.venv` environment.
+A virtual environment holds the Python packages for this project. Run these commands from the repository root to put it in a folder named `.venv`.
 
 **macOS or Linux**
 
@@ -26,96 +21,77 @@ python3.14 -m venv .venv
 source .venv/bin/activate
 ```
 
-**Windows PowerShell**
-
-```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt**
-
-```bat
-py -3.14 -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-If PowerShell blocks activation, open Command Prompt in the same folder and run only the Command Prompt activation line.
-
-### 3. Install QUEL-QAL
-
-Run this command in the same terminal, with `.venv` active. It installs QUEL-QAL and the packages it needs. [QUEL-QAL v0.3.0 on PyPI](https://pypi.org/project/quel-qal/0.3.0/)
+**Windows**
 
 ```text
-python -m pip install quel-qal==0.3.0
+py -3.14 -m venv .venv
+.\.venv\Scripts\activate
 ```
 
-## Try a target lookup
+Look for `(.venv)` at the start of your terminal prompt. If activation fails on Windows, see [troubleshooting](#troubleshooting).
 
-In the same terminal, look up the example ICG concentration target by its SKU.
+## 3. Install from PyPI
+
+With `.venv` active, run the following. Pip installs the current compatible release of QUEL-QAL and the packages it needs. [QUEL-QAL on PyPI](https://pypi.org/project/quel-qal/)
 
 ```text
-python -m qal.util RCS-ICG-ST01-QUEL03
+python -m pip install quel-qal
 ```
 
-On the first run, allow about 30 seconds for QUEL-QAL to start. Later runs often start faster. The output shows the product name and well labels, including the 1000 nM well and the Control. [Target preset lookup](Target-Preset-Lookup)
+## 4. Try the concentration example
 
-## Get the example files
+Stay in the [repository root](#run-scripts-from-the-repository-root), with `.venv` active.
 
-Start with one example. The script and notebook guides show where to get the file and how to run it in the same `.venv`.
+```text
+python qal/examples/concentration_rcs/concentration_automatic_example.py
+```
 
-- [Run a Python script](Python-Script-Examples#run-your-first-image-analysis) to analyze the supplied concentration image from the terminal.
-- [Run a Jupyter notebook](Jupyter-Notebook-Examples) to work through the code and view the results cell by cell.
+Allow about 30 seconds for the first startup. Later runs often start faster. A first-time image download can add time. Close each plot window after reviewing it so the script can continue. Find the ROI overlay, sensitivity curve, and statistics in `qal/examples/concentration_rcs/concentration_automatic_example_results`.
 
-To browse all of the examples, download the ZIP of the `main` branch and extract it into `quel-qal-work`. The ZIP includes sample data and can be large. The extracted folder is named `quel-qal-main`. [Download the main-branch ZIP](https://github.com/QUEL-Imaging/quel-qal/archive/refs/heads/main.zip)
-
-QUEL Imaging supplies full-resolution **16-bit TIFF** sample images for workflows including concentration, depth, and radiometric emitter analysis. With the PyPI install, QUEL-QAL downloads a sample from GitHub to your computer's cache folder when the example first needs it. Later runs reuse the cached file. The first download needs an internet connection. Leave the built-in sample selected for your first run.
+For your next run, choose a [Python script](Python-Script-Examples), open a [Jupyter notebook](Jupyter-Notebook-Examples), or [look up your target by SKU](Target-Preset-Lookup).
 
 ### Run scripts from the repository root
 
-Run commands that start with `python qal/examples/` from the **repository root**, the folder that contains `qal` and `requirements.txt`. If you extracted the ZIP into `quel-qal-work`, run this command from `quel-qal-work` with `.venv` active.
+The example commands give a file path starting with `qal/examples/`. Run them from `quel-qal-main` or the equivalent Git checkout folder. If your terminal is already inside `qal/examples`, run `cd ..` twice to get back to the root.
+
+## Sample images and disk cache
+
+The ZIP contains full-resolution **16-bit TIFFs** for workflows such as concentration, depth, and radiometric emitter analysis, alongside other sample data. The PyPI package fetches sample files as needed when you run an example with its default sample setting. It keeps the downloads in a per-user disk cache for subsequent runs. Even with the ZIP extracted, you may see a download when the installed library first fetches a sample. To use a TIFF directly from the ZIP, open the script and set `IMAGE_PATH` to that file. [Use your own images](Python-Script-Examples#use-your-own-images-and-save-the-results)
+
+<details>
+<summary>Find or clear the sample cache</summary>
+
+Run this with `.venv` active to print the exact folder:
 
 ```text
-cd quel-qal-main
+python -c "from qal.data import get_cache_dir; print(get_cache_dir())"
 ```
 
-If you cloned the repository, the equivalent folder is `quel-qal`. If your terminal is already in `qal/examples`, run `cd ..` twice to reach the repository root before running a script path.
+The cache normally starts under one of these locations. QUEL-QAL adds a subfolder for the active data source.
 
-### Install from a GitHub checkout (optional)
+| Operating system | Default cache folder |
+| --- | --- |
+| macOS | `~/Library/Caches/quel-qal-data` |
+| Windows | `%LOCALAPPDATA%\quel-qal-data\quel-qal-data\Cache` |
+| Linux | `~/.cache/quel-qal-data`, or `$XDG_CACHE_HOME/quel-qal-data` if set |
 
-Use this path if you want to install or edit the QUEL-QAL source code. Install Git, then run the following from the folder where you want to keep the checkout. [Git installation](https://git-scm.com/install/)
+Move any results you saved inside the printed folder before clearing it. This command removes that entire cache folder for the active data source.
 
 ```text
-git clone --branch main --single-branch https://github.com/QUEL-Imaging/quel-qal.git
-cd quel-qal
+python -c "from qal.data import clear_cache; clear_cache()"
 ```
 
-Inside the cloned `quel-qal` folder, [create and activate a fresh `.venv`](#2-create-and-activate-a-virtual-environment) using the two commands for your terminal. Then install the dependencies and the local package.
+The next example run downloads the samples it needs again. [QUEL-QAL cache functions](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/data/_fetchers.py) · [Pooch cache locations](https://www.fatiando.org/pooch/latest/api/generated/pooch.os_cache.html)
 
-```text
-python -m pip install -r requirements.txt
-python -m pip install -e .
-```
-
-The second command is an editable install. It links Python to the source files in this checkout.
-
-#### Download the sample files into the checkout (optional)
-
-If you want to open the original samples directly from `qal/data` or use the checkout offline, install Git LFS and run these commands inside the checkout. The examples can also fetch the images they need through the cache. [Git LFS installation](https://git-lfs.com/)
-
-```text
-git lfs install
-git lfs pull
-```
+</details>
 
 ## Troubleshooting
 
 | What you see | What to check |
 | --- | --- |
-| The Python command is missing | Reopen your terminal after installing Python. Run `python3.14 --version` on macOS/Linux or `py -3.14 --version` on Windows. |
-| Python cannot import `qal` | Activate the `.venv` you installed QUEL-QAL into. Run `python -m pip show quel-qal` in that terminal to check the installation. |
-| Python says it can't open a script file | Check that the path starts from your current folder. For commands that start with `python qal/examples/`, use the [repository root](#run-scripts-from-the-repository-root). |
-| `requirements.txt` cannot be found during a source install | Change into the cloned `quel-qal` folder before running the install commands. |
-| An example reports that it cannot fetch a sample | Check your internet connection and access to GitHub, then retry. |
-| A sample in your clone opens as a text pointer | Follow [the Git LFS steps](#download-the-sample-files-into-the-checkout-optional) to open the original image directly. |
-| A selection window never appears | Run the script in a graphical desktop session. If you set `MPLBACKEND=Agg`, remove it and relaunch. On Windows and Linux, run `python -m tkinter` to check for Tk. See the [notebook picker notes](Jupyter-Notebook-Examples#if-a-picker-opens-inside-the-notebook) for JupyterLab. |
+| The Python command is missing | Reopen the terminal after installing Python. Check with `python3.14 --version` on macOS/Linux or `py -3.14 --version` on Windows. |
+| The Windows activation command fails | In PowerShell use `.\.venv\Scripts\Activate.ps1`. In Command Prompt use `.venv\Scripts\activate.bat`. If PowerShell blocks scripts, open Command Prompt in the repository folder and activate there. [Python activation commands](https://docs.python.org/3/library/venv.html#how-venvs-work) |
+| Python cannot import `qal` | Activate the environment and run `python -m pip install quel-qal` in that terminal. |
+| Python cannot open an example file | Check that the terminal is at the [repository root](#run-scripts-from-the-repository-root). Copy the complete path from the example guide. |
+| An example cannot fetch a sample | Check your internet connection and access to GitHub, then try again. |
+| A selection window never appears | Run in a graphical desktop session. On Windows and Linux, run `python -m tkinter` to check for Tk. [Notebook picker help](Jupyter-Notebook-Examples#if-a-picker-opens-inside-the-notebook) |

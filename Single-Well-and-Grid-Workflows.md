@@ -1,6 +1,6 @@
 # Selection and image handling
 
-QUEL-QAL v0.3.0 includes interactive tools for choosing well centers and resolution lines. Start with the [Python script index](Python-Script-Examples) for terminal commands or the [Jupyter notebook index](Jupyter-Notebook-Examples) for browser instructions.
+Pick a workflow for the feature you want to measure. Use a supplied image first so you can compare your results with the figures in the guide.
 
 | Task | Guide |
 | --- | --- |
@@ -10,7 +10,7 @@ QUEL-QAL v0.3.0 includes interactive tools for choosing well centers and resolut
 | Select a single emitter on a light frame | [Radiometric emitter target analysis](Radiometric-Emitter-Target-Analysis) |
 | Match well labels to a target SKU or serial | [Target preset lookup](Target-Preset-Lookup) |
 
-## Read an image for analysis
+## Read an image in Python
 
 ```python
 from qal.util import describe_stored_values, load_grayscale_image

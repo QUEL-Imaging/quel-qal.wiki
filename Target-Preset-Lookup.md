@@ -8,19 +8,29 @@ With the [QUEL-QAL environment active](Getting-Started), try these commands from
 
 ```text
 python -m qal.util RCS-ICG-ST01-QUEL03
+```
+
+This prints the ICG concentration target's well labels and units. Replace the example SKU with the identifier on your target. Check that the returned labels match before using them for image analysis.
+
+<details>
+<summary>Look up a serial, narrow a search, or find multiple matches</summary>
+
+```text
 python -m qal.util V3-ICG-ST03-RDS000
 python -m qal.util ICG --family depth --all
 python -m qal.util RCS-ICG --all
 python -m qal.util 630-PW01-RRL001
 ```
 
-The first command returns the ICG concentration preset with labels of 1000, 300, 100, 60, 30, 10, 3, and 1 nM plus Control. The second returns the ICG depth preset with 0.5–6.0 mm labels and a Control. The next two show how to narrow a query to a family or list multiple matches. The last shows a custom RET serial with a 630 nm peak and no assigned catalog SKU.
+The first command returns the ICG depth preset with 0.5–6.0 mm labels and a Control. The next two show how to narrow a query to a family or list multiple matches. The last shows a custom RET serial with a 630 nm peak and no assigned catalog SKU.
 
 Use the full label if a fragment is ambiguous. A complete identifier that looks valid but is unknown can produce a diagnostic. For older stock, check the returned `status`, notes, and well labels. Legacy OTL38 and Q800 concentration targets can have different concentration series even where their names are related.
 
+</details>
+
 ## Save the lookup result
 
-To save a YAML export beside the example script, [download the example files](Getting-Started#get-the-example-files) and run these commands from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with `.venv` active.
+To save a YAML export beside the example script, [download the example files](Getting-Started#1-get-the-example-files) and run these commands from the [repository root](Getting-Started#run-scripts-from-the-repository-root) with `.venv` active.
 
 ```text
 python qal/examples/general/target_preset_lookup_example.py V3-ICG-ST03-RDS000

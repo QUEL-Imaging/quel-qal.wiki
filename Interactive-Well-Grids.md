@@ -1,60 +1,65 @@
 # Interactive concentration and depth grids
 
-The Reference Concentration Target (RCS) and Reference Depth Target (RDS) share a well picker. Their labels describe different quantities. Use the concentration or depth preset that matches the target. [Target preset lookup](Target-Preset-Lookup)
+Use the well picker when you want to guide the placement of circular measurement regions, called regions of interest (ROIs). The concentration (RCS) and depth (RDS) targets use the same picker. Their well labels and units come from the target preset. [Target preset lookup](Target-Preset-Lookup)
 
-## Complete a grid with live preview
+## Quick start
 
-From the repository root, run the example for your target with the environment active.
+With `.venv` active, choose the script for your target and run it from the [repository root](Getting-Started#run-scripts-from-the-repository-root).
 
 ```text
 python qal/examples/concentration_rcs/concentration_gui_example.py
 python qal/examples/depth_rds/depth_gui_example.py
 ```
 
-1. Wait for the sample image and the coordinate table. In the default `manual_live_preview` mode, the clicks are the centers used to fit the grid.
-2. Left-click the top-left, top-middle, and top-right well centers, in that order. These are the default three anchors. As the markers appear, check that the preview circles line up with the remaining wells.
-3. Drag a `+` to move it. Right-click near a marker or press **Delete/Backspace** to remove a selection. If you used the toolbar to zoom or pan, turn that mode off before resuming selection.
-4. Press **Enter** to confirm. Closing the window with a complete selection also confirms it. Closing before the required points are placed discards the selection.
-5. Inspect the final ROI overlay and the curve. The dashed circles show detected or estimated boundaries. The solid circles show the smaller regions used for analysis. Check the well labels and the Control before interpreting the curve.
+1. Leave the built-in image and `MODE = "manual_live_preview"` selected for your first run.
+2. Click the centers of the **top-left**, **top-middle**, and **top-right** wells in that order. Each selected well is an anchor. The nine preview circles appear after the **second** click. The default run needs three anchors to finish.
+3. Drag the `+` markers until the circles line up with the wells. The preview updates as you drag. To remove a marker, right-click near it or press **Delete/Backspace** to undo the last point.
+4. Press **Enter** when the grid looks right. In the results overlay, dashed circles show the fitted well boundaries and solid circles show the areas used to calculate intensity.
 
-![Concentration sample 1 with three anchors and the inferred grid](images/v030-rcs-gui.png)
+![Concentration picker showing a nine-circle preview after two anchor clicks](images/v030-well-preview-two-anchors.png)
 
-*The RCS example after the third anchor was dragged into position.*
+*The grid first appears when the second anchor is placed. Select the third well to finish the default example.*
 
-![Depth sample 1 with three anchors and the inferred grid](images/v030-rds-gui.png)
+## Choose a selection mode
 
-*The RDS example uses the same selection order and labels the finished grid by depth. Both figures were rendered from scripted interactions with the v0.3.0 picker.*
+Set `MODE` near the top of the script before running it again.
 
-The following animations illustrate adding and adjusting a fourth anchor. They use synthetic images from the earlier GUI demonstration.
-
-- [Concentration grid animation](images/concentration_rcs.gif)
-- [Depth grid animation](images/depth_rds.gif)
-
-## Choose a well selection mode
-
-Change `MODE` near the top of the script to choose a different workflow. Start a new run after changing it.
-
-| Mode | What the clicks do | Result |
+| Mode | What you do | When to use it |
 | --- | --- | --- |
-| `manual_live_preview` | Place exact centers and drag them to improve the preview. | The completed grid. |
-| `automatic_refinement` | Start a local search near each click to estimate the center and diameter. | The completed grid, based on the refined anchors. |
-| `manual_coordinates` | Use the selected centers as the measurement locations. | Only the selected regions. An optional background Control adds control-dependent metrics. |
+| `manual_live_preview` | Place three centers by hand and drag them while the 3×3 preview updates. | The full target is visible and the grid is evenly spaced, with little perspective distortion. |
+| `automatic_refinement` | Click inside the first three wells. After confirmation, the detector estimates each anchor's center and size from the nearby bright region, then fits the grid. | The anchor wells stand out against the background and a small placement adjustment would help. The wells should still form an evenly spaced grid. |
+| `manual_coordinates` | Set `ANCHOR_COUNT = 9` for the full target, supply `MANUAL_ROI_DIAMETER` in pixels, and click all nine centers in order, including Control. | The target is skewed, distorted, or only partially visible. Each ROI stays at the position you choose. See the [manual curve workaround](#plot-a-fully-manual-selection) for the released scripts. |
 
-For grid completion, set `ANCHOR_COUNT` from 3 to 9. For four anchors, select the first row in order and then the left well in the second row. Additional anchors continue left to right, then top to bottom. To refine a click, start inside a clearly visible well and adjust `SEARCH_RADIUS` in pixels if the search misses the feature.
+![Concentration sample compared across live preview, automatic refinement, and exact manual placement](images/v030-rcs-mode-comparison.png)
 
-![Automatic refinement mode with three RCS anchors before confirmation](images/v030-rcs-refinement-gui.png)
+![Depth sample compared across live preview, automatic refinement, and exact manual placement](images/v030-rds-mode-comparison.png)
 
-<!-- Figure placeholder: refinement status after confirmation on a slower image, with the resulting refined positions visible. -->
+*Side-by-side reconstructions from the example outputs. Crosses mark the input clicks and circles mark the confirmed wells. In automatic refinement, the three brighter wells guide the fit. The manual panels use an explicit diameter and all nine locations.*
 
-## Measure a partial target
+## Selection and measurement details
 
-In `manual_coordinates` mode, you can set `ANCHOR_COUNT = None` to select up to nine total regions. For a single well, supply `MANUAL_ROI_DIAMETER` in pixels because there is no neighbor spacing from which to estimate the size. To mark a background Control, double-click a suitable background region. With free-count selection, the ninth ordinary click becomes Control if you have not added one.
+- The default manual diameter is **60% of the shortest distance between selected signal anchors**, so the circle radius is **30%** of that distance. Set `MANUAL_ROI_DIAMETER` to use a known diameter in pixels. A single manual well requires it. By default, the analyzer measures the inner half of the selected diameter.
+- Both grid modes fit a regularly spaced square grid that can rotate and scale with the target. If the preview misses the lower wells, choose manual coordinates. With more than three anchors, continue left to right and top to bottom.
+- Refinement looks at a small area around each click, separates brighter pixels from local background, and uses the center of the connected bright region. Click inside a visible well. If the search misses the well, adjust `SEARCH_RADIUS` through the picker API. [Well Detector GUI reference](https://github.com/QUEL-Imaging/quel-qal/blob/main/doc/well_detector_gui_README.md)
+- Turn off Pan or Zoom before placing points. Closing the picker with all required points placed confirms the selection. Closing an incomplete selection discards it.
 
-![One manually placed well with its explicit diameter on the concentration sample](images/v030-rcs-manual-gui.png)
+### Plot a fully manual selection
 
-<!-- Figure placeholder: a partial selection with one measurement and a double-clicked background Control. -->
+The v0.3.0 concentration and depth GUI scripts can place all nine manual regions, but the sensitivity plot can stop with `KeyError: 'value'`. After setting `ANCHOR_COUNT = 9` and the diameter, add these lines to the script immediately before `analyzer = WellAnalyzer(image, wells)`. Match the indentation of that line. The mapping takes the concentration or depth number from each preset label and supplies it to the plotter.
 
-Without a region labeled `Control`, `WellAnalyzer` returns raw intensity statistics. To measure and print a single well, start with the built-in image and run this Python code. Use the actual center and diameter when you change images.
+```python
+    from qal import WellDetector
+
+    wells["value"] = wells["well"].map(WellDetector().extract_value)
+```
+
+Click the eight signal wells and the Control in preset order. The supplied ICG examples use the final position for Control. The picker marks each click, and the result overlay shows a circle centered on each marker after confirmation.
+
+### Measure a partial target
+
+Use `manual_coordinates` and `ANCHOR_COUNT = None` to select only the wells you can see. To add a background Control, double-click a suitable background region. If you place nine ordinary clicks without an explicit Control, the picker treats the ninth as Control.
+
+For known locations and labels, run the following as Python code in an IDE or notebook. It measures the raw intensity in one manual well, so a full sensitivity curve and Control are unnecessary. Change the sample center and diameter for your own image.
 
 ```python
 from qal import WellAnalyzer, select_wells_from_coordinates
@@ -68,8 +73,18 @@ wells = select_wells_from_coordinates(
 print(WellAnalyzer(image, wells).get_raw_stats())
 ```
 
-The released concentration/depth curve examples expect numeric well labels. A free-count selection that reaches the plotter without a `value` column can fail with `KeyError: 'value'`. Use the raw-statistics workflow above for a single measurement, or run the full-grid example for a sensitivity curve. A background Control is a region in the target image. A matched dark frame is a separate acquisition used by [RET analysis](Radiometric-Emitter-Target-Analysis).
+Without a Control, the analyzer reports raw intensities. For partial measurements, attach the correct labels to the selected locations before interpreting a sensitivity curve. For a separately acquired dark frame, use the [RET workflow](Radiometric-Emitter-Target-Analysis).
 
-## Save and reuse a selection
+### Save and reuse a selection
 
-The released GUI scripts save `selection.json` with the anchor positions, `target.yaml` with target metadata, `stats.csv`, `roi.png`, and a sensitivity-curve PNG. Copy the printed `COORDINATES` into the script settings to rerun on the same image geometry without opening the picker. Programmatic workflows can also use `load_concentration_selection()`. For notebook selection and confirmation, follow [Jupyter notebooks](Jupyter-Notebook-Examples). [Well Detector GUI reference](https://github.com/QUEL-Imaging/quel-qal/blob/v0.3.0/doc/well_detector_gui_README.md)
+The scripts save `selection.json`, `target.yaml`, the statistics, the ROI overlay, and the curve. For repeated images with the same geometry, copy the printed coordinates into `COORDINATES`. Use `load_concentration_selection()` to read a saved selection in Python. [Jupyter notebook examples](Jupyter-Notebook-Examples)
+
+<details>
+<summary>Show full picker views</summary>
+
+- [Concentration live preview](images/v030-rcs-gui.png)
+- [Depth live preview](images/v030-rds-gui.png)
+- [Concentration refinement mode before confirmation](images/v030-rcs-refinement-gui.png)
+- [Partial manual selection](images/v030-rcs-manual-gui.png)
+
+</details>
