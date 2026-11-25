@@ -18,27 +18,110 @@ Open `qal/examples/concentration_rcs/concentration_automatic_example_results` to
 
 ## Choose a script
 
-With `.venv` active, run these commands from the [repository root](Getting-Started#run-scripts-from-the-repository-root). Each path includes the example's folder and Python filename. Target preset lookup is in `qal/examples/general` because it applies to several products.
+With `.venv` active, enter the examples folder from the [repository root](Getting-Started#run-scripts-from-the-repository-root). Then copy a command from the table.
 
-| Command | What you do | Guide |
-| --- | --- | --- |
-| `python qal/examples/general/target_preset_lookup_example.py` | Supply a SKU or serial as an argument or use the built-in query. | [Target preset lookup](Target-Preset-Lookup) |
-| `python qal/examples/concentration_rcs/concentration_automatic_example.py` | Let the detector find the wells. | [Concentration target analysis](Concentration-Target-Analysis) |
-| `python qal/examples/concentration_rcs/concentration_gui_example.py` | Click three top-row well centers in order and confirm. | [Interactive well grids](Interactive-Well-Grids) |
-| `python qal/examples/concentration_rcs/concentration_sku_gui_example.py` | Check the SKU setting, then select the wells as above. | [Target preset lookup](Target-Preset-Lookup#use-a-preset-for-image-analysis) |
-| `python qal/examples/depth_rds/depth_automatic_example.py` | Let the detector find the wells. | [Depth target analysis](Depth-Target-Analysis) |
-| `python qal/examples/depth_rds/depth_gui_example.py` | Click three top-row well centers in order and confirm. | [Interactive well grids](Interactive-Well-Grids) |
-| `python qal/examples/depth_rds/depth_sku_gui_example.py` | Check the SKU setting, then select the wells as above. | [Target preset lookup](Target-Preset-Lookup#use-a-preset-for-image-analysis) |
-| `python qal/examples/resolution_rrt/resolution_gui_example.py` | Place two registration markers and review the live profiles. | [Interactive resolution analysis](Interactive-Resolution-Analysis) |
-| `python qal/examples/radiometric_emitter_ret/ret_gui_example.py` | Click the center of the emitter on the light frame and confirm. | [Radiometric emitter target analysis](Radiometric-Emitter-Target-Analysis) |
-| `python qal/examples/radiometric_emitter_ret/ret_light_frame_automatic_analysis_example.py` | Let the detector choose the emitter. The default sample has a matched dark frame. | [Radiometric emitter target analysis](Radiometric-Emitter-Target-Analysis) |
-| `python qal/examples/depth_resolution_dr/depth_resolution_example.py` | Select four phantom edges and confirm the crop. | [Depth-resolution phantom analysis](Depth-Resolution-Phantom-Analysis) |
-| `python qal/examples/uniformity_distortion_rud/uniformity_good_system_example.py` | Review the uniformity map and profiles for the built-in flat-field dataset. | [Uniformity analysis](Uniformity-and-Distortion-Target-Analysis#uniformity-analysis) |
-| `python qal/examples/uniformity_distortion_rud/uniformity_poor_system_example.py` | Review the non-uniform dataset and tuned detection settings. | [Uniformity analysis](Uniformity-and-Distortion-Target-Analysis#uniformity-analysis) |
-| `python qal/examples/uniformity_distortion_rud/distortion_full_fov_example.py` | Review the distortion map across the field of view. | [Distortion analysis](Uniformity-and-Distortion-Target-Analysis#distortion-analysis) |
-| `python qal/examples/uniformity_distortion_rud/distortion_sub_fov_example.py` | Review the distortion map for a subregion. | [Distortion analysis](Uniformity-and-Distortion-Target-Analysis#distortion-analysis) |
-| `python qal/examples/lung_phantom/lung_phantom_example.py` | Watch registration and review the inclusion metrics. | [Lung phantom analysis](Lung-Phantom-Analysis) |
-| `python qal/examples/lung_phantom/create_lung_reference.py` | Use the built-in image pair to generate a reference and inclusion mask. | [Creating a lung reference](Lung-Phantom-Analysis#generate-a-reference-image) |
+```text
+cd qal/examples
+```
+
+<table>
+<thead><tr><th>Product</th><th width="34%">Command</th><th>Example Script Use</th><th>Guide</th></tr></thead>
+<tbody>
+<tr>
+<td rowspan="1" align="center"><img src="images/product-kit.jpg" alt="" width="52"><br>Preset lookup</td>
+<td><code>python general/<wbr>target_<wbr>preset_<wbr>lookup_<wbr>example.py</code></td>
+<td>Look up a preset by SKU or serial.</td>
+<td><a href="Target-Preset-Lookup">Preset lookup</a></td>
+</tr>
+<tr>
+<td rowspan="3" align="center"><img src="images/product-rcs.jpg" alt="" width="52"><br>Concentration (RCS)</td>
+<td><code>python concentration_<wbr>rcs/<wbr>concentration_<wbr>automatic_<wbr>example.py</code></td>
+<td>Detect wells automatically.</td>
+<td><a href="Concentration-Target-Analysis">Concentration</a></td>
+</tr>
+<tr>
+<td><code>python concentration_<wbr>rcs/<wbr>concentration_<wbr>gui_<wbr>example.py</code></td>
+<td>Place the well grid by hand.</td>
+<td><a href="Interactive-Well-Grids">Well picker</a></td>
+</tr>
+<tr>
+<td><code>python concentration_<wbr>rcs/<wbr>concentration_<wbr>sku_<wbr>gui_<wbr>example.py</code></td>
+<td>Load a SKU preset and place the grid.</td>
+<td><a href="Target-Preset-Lookup#use-a-preset-for-image-analysis">Preset lookup</a></td>
+</tr>
+<tr>
+<td rowspan="3" align="center"><img src="images/product-rds.jpg" alt="" width="52"><br>Depth (RDS)</td>
+<td><code>python depth_<wbr>rds/<wbr>depth_<wbr>automatic_<wbr>example.py</code></td>
+<td>Detect wells automatically.</td>
+<td><a href="Depth-Target-Analysis">Depth</a></td>
+</tr>
+<tr>
+<td><code>python depth_<wbr>rds/<wbr>depth_<wbr>gui_<wbr>example.py</code></td>
+<td>Place the well grid by hand.</td>
+<td><a href="Interactive-Well-Grids">Well picker</a></td>
+</tr>
+<tr>
+<td><code>python depth_<wbr>rds/<wbr>depth_<wbr>sku_<wbr>gui_<wbr>example.py</code></td>
+<td>Load a SKU preset and place the grid.</td>
+<td><a href="Target-Preset-Lookup#use-a-preset-for-image-analysis">Preset lookup</a></td>
+</tr>
+<tr>
+<td rowspan="1" align="center"><img src="images/product-rrt.jpg" alt="" width="52"><br>Resolution (RRT)</td>
+<td><code>python resolution_<wbr>rrt/<wbr>resolution_<wbr>gui_<wbr>example.py</code></td>
+<td>Place two corners and review the live profiles.</td>
+<td><a href="Interactive-Resolution-Analysis">Resolution picker</a></td>
+</tr>
+<tr>
+<td rowspan="2" align="center"><img src="images/product-ret.jpg" alt="" width="52"><br>Radiometric emitter (RET)</td>
+<td><code>python radiometric_<wbr>emitter_<wbr>ret/<wbr>ret_<wbr>gui_<wbr>example.py</code></td>
+<td>Click the emitter center.</td>
+<td><a href="Radiometric-Emitter-Target-Analysis">Radiometric emitter</a></td>
+</tr>
+<tr>
+<td><code>python radiometric_<wbr>emitter_<wbr>ret/<wbr>ret_<wbr>light_<wbr>frame_<wbr>automatic_<wbr>analysis_<wbr>example.py</code></td>
+<td>Detect the emitter and analyze it with a matched dark frame.</td>
+<td><a href="Radiometric-Emitter-Target-Analysis">Radiometric emitter</a></td>
+</tr>
+<tr>
+<td rowspan="1" align="center"><img src="images/product-dr.png" alt="" width="52"><br>Depth-resolution phantom</td>
+<td><code>python depth_<wbr>resolution_<wbr>dr/<wbr>depth_<wbr>resolution_<wbr>example.py</code></td>
+<td>Select four phantom edges to crop the image.</td>
+<td><a href="Depth-Resolution-Phantom-Analysis">Depth-resolution phantom</a></td>
+</tr>
+<tr>
+<td rowspan="4" align="center"><img src="images/product-rud.jpg" alt="" width="52"><br>Uniformity and distortion (RUD)</td>
+<td><code>python uniformity_<wbr>distortion_<wbr>rud/<wbr>uniformity_<wbr>good_<wbr>system_<wbr>example.py</code></td>
+<td>Review uniformity on the flat-field sample.</td>
+<td><a href="Uniformity-and-Distortion-Target-Analysis#uniformity-analysis">Uniformity analysis</a></td>
+</tr>
+<tr>
+<td><code>python uniformity_<wbr>distortion_<wbr>rud/<wbr>uniformity_<wbr>poor_<wbr>system_<wbr>example.py</code></td>
+<td>Review a non-uniform sample with tuned settings.</td>
+<td><a href="Uniformity-and-Distortion-Target-Analysis#uniformity-analysis">Uniformity analysis</a></td>
+</tr>
+<tr>
+<td><code>python uniformity_<wbr>distortion_<wbr>rud/<wbr>distortion_<wbr>full_<wbr>fov_<wbr>example.py</code></td>
+<td>Map distortion across the full field.</td>
+<td><a href="Uniformity-and-Distortion-Target-Analysis#distortion-analysis">Distortion analysis</a></td>
+</tr>
+<tr>
+<td><code>python uniformity_<wbr>distortion_<wbr>rud/<wbr>distortion_<wbr>sub_<wbr>fov_<wbr>example.py</code></td>
+<td>Map distortion in a subregion.</td>
+<td><a href="Uniformity-and-Distortion-Target-Analysis#distortion-analysis">Distortion analysis</a></td>
+</tr>
+<tr>
+<td rowspan="2" align="center"><img src="images/Lung_phantom.png" alt="" width="52"><br>Lung phantom</td>
+<td><code>python lung_<wbr>phantom/<wbr>lung_<wbr>phantom_<wbr>example.py</code></td>
+<td>Review registration and inclusion metrics.</td>
+<td><a href="Lung-Phantom-Analysis">Lung phantom</a></td>
+</tr>
+<tr>
+<td><code>python lung_<wbr>phantom/<wbr>create_<wbr>lung_<wbr>reference.py</code></td>
+<td>Generate a reference image and inclusion mask.</td>
+<td><a href="Lung-Phantom-Analysis#generate-a-reference-image">Create a reference</a></td>
+</tr>
+</tbody>
+</table>
 
 ## Use your own images and save the results
 
