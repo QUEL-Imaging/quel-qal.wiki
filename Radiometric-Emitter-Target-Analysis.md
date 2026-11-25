@@ -35,6 +35,10 @@ python qal/examples/radiometric_emitter_ret/ret_gui_example.py
 | `manual_coordinates` | Set `MANUAL_ROI_DIAMETER` to the full selected diameter in pixels. Click its exact center or set `COORDINATES` to one `(x, y)` pair to bypass the picker. |
 | `automatic_detection` | Leave `COORDINATES = None`. The example detects circular candidates and uses the brightest well. Inspect the saved overlay to verify which feature it selected. |
 
+![RET mode comparison showing the picker before confirmation and the measured ROI for all three modes](images/v030-ret-mode-comparison.png)
+
+The top row shows where to click on the same light frame. Click near the center for automatic refinement, or place the crosshair at the exact center for manual coordinates. Automatic detection goes straight to the result. In the bottom row, the dashed circle marks the selected emitter boundary and the inner solid circle marks the area measured.
+
 The script prints `COORDINATES` after analysis. Reuse it when the emitter is held in a jig or stays at the same pixel position across light frames. Use the same image orientation and dimensions. In manual mode, you can double-click a background area to print its statistics separately. Only a dark frame provides the dark baseline used for the RET result.
 
 ## Use your own images
