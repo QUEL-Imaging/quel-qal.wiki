@@ -67,7 +67,7 @@ Keep the terminal open. If your browser does not open automatically, open the lo
 
 The [Python script index](Python-Script-Examples) covers the other examples, including the depth-resolution and lung phantoms. [JupyterLab installation reference](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html)
 
-## If a picker opens inside the notebook
+## If the Matplotlib picker window does not open
 
 RRT can return a widget session when a native window is unavailable and the JupyterLab Matplotlib widget is active. Place both markers, click **Confirm** in the widget, then run **Measure contrast**. The released RCS and RDS notebooks expect a finished table from their native picker. If either uses an inline widget instead, click **Confirm** and run the following in a new code cell immediately before the analysis step.
 

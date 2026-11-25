@@ -94,4 +94,4 @@ The next example run downloads the samples it needs again. [QUEL-QAL cache funct
 | Python cannot import `qal` | Activate the environment and run `python -m pip install quel-qal` in that terminal. |
 | Python cannot open an example file | Check that the terminal is at the [repository root](#run-scripts-from-the-repository-root). Copy the complete path from the example guide. |
 | An example cannot fetch a sample | Check your internet connection and access to GitHub, then try again. |
-| A selection window never appears | Run in a graphical desktop session. On Windows and Linux, run `python -m tkinter` to check for Tk. [Notebook picker help](Jupyter-Notebook-Examples#if-a-picker-opens-inside-the-notebook) |
+| A selection window never appears | Run in a graphical desktop session. On Windows and Linux, run `python -m tkinter` to check for Tk. [Notebook picker help](Jupyter-Notebook-Examples#if-the-matplotlib-picker-window-does-not-open) |
