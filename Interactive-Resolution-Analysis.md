@@ -28,9 +28,9 @@ python qal/examples/resolution_rrt/resolution_gui_example.py
 | `manual_line_profiles` | Place a start and end point for each line. Draw across the bars you want to measure. | The image is blurry, crooked, or too dark for auto-crop. Set `AUTO_CROP = False` if the chart could not be aligned. |
 | `manual_coordinates` | Set `REGISTRATION_POINTS` or `LINE_COORDINATES` to reuse a known selection. | The chart is held in a jig or otherwise stays at a known position across images. This mode skips the picker. |
 
-![Four RRT modes showing exact and snapped registration corners, manual profile endpoints, and reused coordinates](images/v030-rrt-mode-comparison.png)
+![RRT picker views for placed corners, snapped corners, and manually drawn profiles, alongside the results overlay for reused coordinates](images/v030-rrt-mode-comparison.png)
 
-*The upper panels compare two clicks placed directly and two clicks snapped to nearby corners. The lower-left panel uses a tilted copy of the sample to show manually drawn endpoints with auto-crop off. The lower-right panel reuses fixed coordinates on the upright chart.*
+The blue, orange, and green lines measure Groups 0, 1, and 2, respectively. In the top row, the red and cyan crosses mark your two clicks. Automatic refinement adds matching rings at the snapped corners. The lower-left picker shows manually drawn lines on a tilted copy of the sample with auto-crop off. The lower-right panel shows the saved overlay on the original image when you reuse coordinates and skip the picker.
 
 ## Controls and coordinate details
 
