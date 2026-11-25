@@ -29,14 +29,41 @@ Keep the terminal open. If your browser does not open automatically, open the lo
 
 *The executed lookup notebook shows the query and the returned well labels beneath the code cell.*
 
-| Notebook | What to do and what to look for |
-| --- | --- |
-| [Target preset lookup](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/target_preset_lookup_example.ipynb) | Try the exact depth serial, then use the all-matches cell to compare ICG variants. |
-| [Concentration (RCS)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/concentration_rcs_gui_example.ipynb) | Select the first three wells left to right and confirm. Review the measured regions and concentration curve. |
-| [Depth (RDS)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/depth_rds_gui_example.ipynb) | Select the first three wells left to right and confirm. Review the measured regions and depth curve. |
-| [Resolution (RRT)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/resolution_rrt_gui_example.ipynb) | Straighten the chart, place the registration markers, and compare line profiles and contrast with the resolution threshold. |
-| [Radiometric emitter (RET)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/radiometric_emitter_ret_gui_example.ipynb) | Select one emitter in the light frame and review the ROI, dark-frame baseline, and CNR. |
-| [Uniformity and distortion (RUD)](https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/uniformity_distortion_rud_gui_example.ipynb) | Detect wells in an image folder, inspect the detection overlay, and plot distortion. |
+<table>
+<thead><tr><th>Product</th><th>Notebook</th><th>What to do and what to look for</th></tr></thead>
+<tbody>
+<tr>
+<td align="center"><img src="images/product-kit.jpg" alt="" width="52"><br>ICG reference set</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/target_preset_lookup_example.ipynb">Target preset lookup</a></td>
+<td>Try the exact depth serial, then use the all-matches cell to compare ICG variants.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rcs.jpg" alt="" width="52"><br>Concentration (RCS)</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/concentration_rcs_gui_example.ipynb">Concentration (RCS)</a></td>
+<td>Select the first three wells left to right and confirm. Review the measured regions and concentration curve.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rds.jpg" alt="" width="52"><br>Depth (RDS)</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/depth_rds_gui_example.ipynb">Depth (RDS)</a></td>
+<td>Select the first three wells left to right and confirm. Review the measured regions and depth curve.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rrt.jpg" alt="" width="52"><br>Resolution (RRT)</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/resolution_rrt_gui_example.ipynb">Resolution (RRT)</a></td>
+<td>Straighten the chart, place the registration markers, and compare line profiles and contrast with the resolution threshold.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-ret.jpg" alt="" width="52"><br>Radiometric emitter (RET)</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/radiometric_emitter_ret_gui_example.ipynb">Radiometric emitter (RET)</a></td>
+<td>Select one emitter in the light frame and review the ROI, dark-frame baseline, and CNR.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rud.jpg" alt="" width="52"><br>Uniformity and distortion (RUD)</td>
+<td><a href="https://github.com/QUEL-Imaging/quel-qal/blob/main/qal/examples/jupyter-notebook/uniformity_distortion_rud_gui_example.ipynb">Uniformity and distortion (RUD)</a></td>
+<td>Detect wells in an image folder, inspect the detection overlay, and plot distortion.</td>
+</tr>
+</tbody>
+</table>
 
 The [Python script index](Python-Script-Examples) covers the other examples, including the depth-resolution and lung phantoms. [JupyterLab installation reference](https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html)
 
