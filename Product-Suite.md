@@ -6,16 +6,51 @@
 
 Identify the target on its label or paperwork, then choose the analysis guide by family. Choose the matching analysis guide to run a supplied example. [QUEL Imaging directions for use and current product information](https://shop.quelimaging.com/resources/)
 
-| Target or phantom | What it measures or provides | Analysis guide |
-| --- | --- | --- |
-| Reference Concentration Target (RCS) | Fluorescence response over a series of concentrations | [Concentration target analysis](Concentration-Target-Analysis) |
-| Reference Depth Target (RDS) | Fluorescence response through increasing depths of tissue-mimicking material | [Depth target analysis](Depth-Target-Analysis) |
-| Reference Resolution Target (RRT) | Fluorescence contrast across USAF 1951 bar patterns of decreasing size | [Resolution target analysis](Resolution-Target-Analysis) |
-| Reference Uniformity and Distortion Target (RUD) | Signal uniformity and geometric distortion across the field of view | [Uniformity and distortion target analysis](Uniformity-and-Distortion-Target-Analysis) |
-| Radiometric Emitter Target (RET) | Signal from a stable emitter with a known wavelength and adjustable radiance | [Radiometric emitter target analysis](Radiometric-Emitter-Target-Analysis) |
-| Depth Resolution Phantom (DR, V-wedge) | Signal intensity and apparent channel width as a function of depth | [Depth-resolution phantom analysis](Depth-Resolution-Phantom-Analysis) |
-| Fluorescence reference sets | Kits containing multiple reference targets | Identify each piece by SKU or serial and follow its individual target guide. |
-| Lung phantom | Fluorescence measurements across inclusions in a registered phantom image | [Lung phantom analysis](Lung-Phantom-Analysis) |
+<table>
+<thead><tr><th>Target or phantom</th><th>What it measures or provides</th><th>Analysis guide</th></tr></thead>
+<tbody>
+<tr>
+<td align="center"><img src="images/product-rcs.jpg" alt="" width="52"><br>Reference Concentration Target (RCS)</td>
+<td>Fluorescence response over a series of concentrations</td>
+<td><a href="Concentration-Target-Analysis">Concentration target analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rds.jpg" alt="" width="52"><br>Reference Depth Target (RDS)</td>
+<td>Fluorescence response through increasing depths of tissue-mimicking material</td>
+<td><a href="Depth-Target-Analysis">Depth target analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rrt.jpg" alt="" width="52"><br>Reference Resolution Target (RRT)</td>
+<td>Fluorescence contrast across USAF 1951 bar patterns of decreasing size</td>
+<td><a href="Resolution-Target-Analysis">Resolution target analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-rud.jpg" alt="" width="52"><br>Reference Uniformity and Distortion Target (RUD)</td>
+<td>Signal uniformity and geometric distortion across the field of view</td>
+<td><a href="Uniformity-and-Distortion-Target-Analysis">Uniformity and distortion target analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-ret.jpg" alt="" width="52"><br>Radiometric Emitter Target (RET)</td>
+<td>Signal from a stable emitter with a known wavelength and adjustable radiance</td>
+<td><a href="Radiometric-Emitter-Target-Analysis">Radiometric emitter target analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-dr.png" alt="" width="52"><br>Depth Resolution Phantom (DR, V-wedge)</td>
+<td>Signal intensity and apparent channel width as a function of depth</td>
+<td><a href="Depth-Resolution-Phantom-Analysis">Depth-resolution phantom analysis</a></td>
+</tr>
+<tr>
+<td align="center"><img src="images/product-kit.jpg" alt="" width="52"><br>Fluorescence reference sets</td>
+<td>Kits containing multiple reference targets</td>
+<td>Identify each piece by SKU or serial and follow its individual target guide.</td>
+</tr>
+<tr>
+<td align="center"><img src="images/Lung_phantom.png" alt="" width="52"><br>Lung phantom</td>
+<td>Fluorescence measurements across inclusions in a registered phantom image</td>
+<td><a href="Lung-Phantom-Analysis">Lung phantom analysis</a></td>
+</tr>
+</tbody>
+</table>
 
 ## Choose the right product variant
 
